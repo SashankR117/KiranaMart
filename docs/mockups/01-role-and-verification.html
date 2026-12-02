@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#ffb95f", "error-container": "#ffdad6", "surface-container-highest": "#dae2fd", "on-error-container": "#93000a", "primary-container": "#0c831f", "tertiary-container": "#3f7c66", "on-primary-container": "#e0ffd7", "surface": "#faf8ff", "on-tertiary": "#ffffff", "inverse-on-surface": "#eef0ff", "surface-container-low": "#f2f3ff", "surface-container": "#eaedff", "on-secondary-container": "#684000", "outline": "#6f7a6a", "on-tertiary-container": "#d9ffed", "surface-dim": "#d2d9f4", "primary-fixed": "#8ffb87", "on-primary": "#ffffff", "inverse-primary": "#74dd6e", "background": "#faf8ff", "on-background": "#131b2e", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#00530e", "tertiary": "#24634f", "on-error": "#ffffff", "tertiary-fixed": "#b0f0d6", "on-surface-variant": "#3f4a3c", "on-surface": "#131b2e", "error": "#ba1a1a", "primary-fixed-dim": "#74dd6e", "on-tertiary-fixed": "#002117", "on-secondary-fixed-variant": "#653e00", "surface-container-high": "#e2e7ff", "surface-variant": "#dae2fd", "on-tertiary-fixed-variant": "#0b513d", "surface-tint": "#006e16", "surface-bright": "#faf8ff", "secondary": "#855300", "secondary-container": "#fea619", "inverse-surface": "#283044", "tertiary-fixed-dim": "#95d3ba", "secondary-fixed": "#ffddb8", "on-secondary-fixed": "#2a1700", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#002203", "outline-variant": "#becab7", "primary": "#006714" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "margin-desktop": "2rem", "gutter-desktop": "1rem", "space-lg": "1rem", "gutter": "0.75rem", "space-xl": "1.5rem", "margin": "1rem", "space-md": "0.75rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": ["Inter"], "label-xs": ["Inter"], "label-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"] }, "fontSize": { "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "700" }], "label-xs": ["9px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "800" }], "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }], "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }], "headline-lg": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-extrabold">Kirana<span class="text-secondary-container">Mart</span></span><span class="text-outline-variant font-label-md text-label-md px-1">•</span><span class="font-title-md text-title-md text-on-surface">Role Selection</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Help and Support" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full bg-surface pt-16 pb-20"><div class="flex flex-col w-full">
+<div class="px-margin flex flex-col gap-space-lg pb-space-xl">
+<!-- 1. Top Status Badge -->
+<div class="flex items-center justify-between bg-primary-fixed/30 rounded-full px-space-md py-space-xs mt-space-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-primary font-bold truncate">Phone Verified: +91 98765 43210</span>
+</div>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors underline decoration-dotted shrink-0 pl-space-xs" type="button">
+        Change
+      </button>
+</div>
+<!-- 2. Headline & Subheader -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-xs text-label-xs uppercase text-secondary font-extrabold tracking-wider">Dual Workspace Switcher</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface font-extrabold tracking-tight">
+        How would you like to continue?
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Select your active workspace. You can switch profiles anytime with a single tap from account settings.
+      </p>
+</div>
+<!-- 3. Role Selection Cards -->
+<div class="flex flex-col gap-space-md">
+<!-- Card 1: Shop as Customer -->
+<div class="group relative bg-surface-container-lowest rounded-lg p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md overflow-hidden">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-DEFAULT bg-primary-fixed/40 flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-title-md text-title-md text-on-surface font-bold">Shop as Customer</h2>
+<span class="bg-primary/10 text-primary font-label-xs text-label-xs px-1.5 py-0.5 rounded-full font-bold">Instant</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Consumer Workspace</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Browse aggregated local kirana inventory within 3–15 km, compare delivery ETA, and enjoy lightning-fast checkout.
+        </p>
+<!-- Highlights / Micro-badges -->
+<div class="flex flex-wrap gap-space-xs">
+<div class="flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-secondary">bolt</span>
+<span class="font-label-md text-label-md font-semibold">10–15 Min Delivery</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary">storefront</span>
+<span class="font-label-md text-label-md font-semibold">2,400+ Local Items</span>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full h-12 bg-primary text-on-primary rounded-full font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-[0_4px_14px_-2px_rgba(12,131,31,0.35)] active:scale-[0.99] transition-transform" type="button">
+<span>Enter Customer Storefront</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Card 2: Manage as Seller -->
+<div class="relative bg-surface-container-lowest rounded-lg p-space-lg shadow-sm transition-all flex flex-col gap-space-md overflow-hidden" id="sellerCard">
+<!-- Header row -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-DEFAULT bg-secondary-fixed/50 flex items-center justify-center text-secondary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">store</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-title-md text-title-md text-on-surface font-bold">Manage as Seller</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Merchant Console</span>
+</div>
+</div>
+<span class="bg-secondary-container/20 text-on-secondary-container font-label-xs text-label-xs px-2 py-1 rounded-full font-extrabold flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+            HO Verification
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Head-office verified store dashboard for inventory insights, live catalog synchronisation, and rapid dispatch.
+        </p>
+<!-- Highlights / Micro-badges -->
+<div class="flex flex-wrap gap-space-xs">
+<div class="flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-tertiary">sync</span>
+<span class="font-label-md text-label-md font-semibold">Real-time Stock Sync</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary">local_shipping</span>
+<span class="font-label-md text-label-md font-semibold">Instant Order Dispatch</span>
+</div>
+</div>
+<!-- Expansion Toggle CTA -->
+<button class="w-full h-12 bg-surface-container text-on-surface rounded-full font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-surface-container-high transition-colors active:scale-[0.99]" id="verificationToggleBtn" onclick="toggleVerificationDrawer()" type="button">
+<span id="toggleText">Proceed to Store Verification</span>
+<span class="material-symbols-outlined text-[20px] transition-transform duration-300" id="toggleIcon">expand_more</span>
+</button>
+<!-- 4. Collapsible Preview Card: Head Office Address Check -->
+<div class="hidden flex-col gap-space-md pt-space-xs" id="verificationDrawer">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">domain_verification</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">HO Address Validation</span>
+</div>
+<span class="bg-primary/10 text-primary font-label-xs text-label-xs px-2 py-0.5 rounded-full font-extrabold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">flash_on</span>
+                Auto-Match
+              </span>
+</div>
+<div class="space-y-space-xs">
+<div>
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider block font-bold">Registered Store Name</label>
+<div class="font-body-md text-body-md text-on-surface font-semibold bg-surface-container-lowest px-space-sm py-1.5 rounded-DEFAULT">
+                  Sharma General Store &amp; Daily Essentials
+                </div>
+</div>
+<div>
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider block font-bold">Store Physical Address</label>
+<div class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-lowest px-space-sm py-1.5 rounded-DEFAULT leading-relaxed">
+                  Shop #4, 12th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka - 560038
+                </div>
+</div>
+</div>
+<!-- Selectable Dummy Verified Store Pill -->
+<div class="mt-space-xs bg-surface-container-lowest rounded-DEFAULT p-space-sm flex items-start gap-space-sm shadow-sm">
+<div class="pt-0.5">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Sharma General Store</span>
+<span class="bg-primary-fixed/40 text-on-primary-fixed-variant font-label-xs text-label-xs px-1.5 py-0.2 rounded-full font-bold">GST/FSSAI Verified</span>
+</div>
+<div class="font-label-xs text-label-xs text-on-surface-variant mt-0.5 flex flex-wrap gap-x-2">
+<span>ID: <strong class="text-on-surface">STR-BLR-014</strong></span>
+<span>Auth: <strong class="text-on-surface">KM-VER-2026-014</strong></span>
+</div>
+</div>
+</div>
+<!-- Secondary Verification CTA -->
+<button class="w-full h-11 mt-space-xs bg-tertiary text-on-tertiary rounded-full font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-sm hover:bg-tertiary-container transition-colors active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Verify &amp; Enter Seller Dashboard</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Trust & Support Module -->
+<div class="flex flex-col items-center justify-center text-center gap-space-xs pt-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-label-md font-semibold">256-bit Encrypted Session · Official ONDC Partner</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Need onboarding assistance?
+        <button class="text-primary font-bold underline decoration-1 ml-0.5 hover:text-primary-container transition-colors" type="button">
+          Contact Partner Desk
+        </button>
+</p>
+</div>
+</div>
+</div>
+<script>
+  function toggleVerificationDrawer() {
+    const drawer = document.getElementById('verificationDrawer');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const toggleText = document.getElementById('toggleText');
+    const isHidden = drawer.classList.contains('hidden');
+
+    if (isHidden) {
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      toggleIcon.classList.add('rotate-180');
+      toggleText.textContent = 'Hide Verification Details';
+    } else {
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      toggleIcon.classList.remove('rotate-180');
+      toggleText.textContent = 'Proceed to Store Verification';
+    }
+  }
+</script></main><footer class="fixed bottom-0 w-full z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.03)]"><div class="h-12 px-margin flex items-center justify-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-primary">lock</span><span class="font-label-md text-label-md tracking-wide">End-to-End Encrypted Verification</span></div></footer></body></html>

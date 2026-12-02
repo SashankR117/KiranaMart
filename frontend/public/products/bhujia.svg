@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <defs>
+    <linearGradient id="g_bhujia" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="26" fill="url(#g_bhujia)"/>
+  <circle cx="90" cy="70" r="40" fill="#EA580C" fill-opacity="0.14"/>
+  <rect x="52" y="42" width="76" height="58" rx="18" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"/>
+  <circle cx="90" cy="71" r="14" fill="#EA580C" fill-opacity="0.22"/>
+  <circle cx="90" cy="71" r="6" fill="#EA580C"/>
+  <rect x="20" y="114" width="140" height="44" rx="14" fill="#EA580C"/>
+  <text x="90" y="135" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Bhujia Sev</text>
+  <text x="90" y="150" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" fill-opacity="0.88" text-anchor="middle">200g</text>
+</svg>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-container": "#fea619",
+          "tertiary-container": "#3f7c66",
+          "on-primary-fixed-variant": "#00530e",
+          "surface-container-high": "#e2e7ff",
+          "tertiary-fixed": "#b0f0d6",
+          "on-tertiary-container": "#d9ffed",
+          "surface-dim": "#d2d9f4",
+          "surface-bright": "#faf8ff",
+          "inverse-on-surface": "#eef0ff",
+          "on-secondary-fixed": "#2a1700",
+          "surface-variant": "#dae2fd",
+          "primary": "#006714",
+          "surface-tint": "#006e16",
+          "primary-fixed": "#8ffb87",
+          "on-background": "#131b2e",
+          "on-tertiary-fixed": "#002117",
+          "outline": "#6f7a6a",
+          "on-secondary": "#ffffff",
+          "on-primary": "#ffffff",
+          "surface-container-low": "#f2f3ff",
+          "primary-fixed-dim": "#74dd6e",
+          "surface-container": "#eaedff",
+          "on-primary-fixed": "#002203",
+          "on-primary-container": "#e0ffd7",
+          "inverse-primary": "#74dd6e",
+          "on-secondary-fixed-variant": "#653e00",
+          "on-error-container": "#93000a",
+          "primary-container": "#0c831f",
+          "surface-container-highest": "#dae2fd",
+          "on-surface": "#131b2e",
+          "outline-variant": "#becab7",
+          "surface-container-lowest": "#ffffff",
+          "tertiary-fixed-dim": "#95d3ba",
+          "secondary-fixed-dim": "#ffb95f",
+          "on-secondary-container": "#684000",
+          "inverse-surface": "#283044",
+          "secondary": "#855300",
+          "background": "#faf8ff",
+          "error": "#ba1a1a",
+          "tertiary": "#24634f",
+          "error-container": "#ffdad6",
+          "on-error": "#ffffff",
+          "secondary-fixed": "#ffddb8",
+          "on-surface-variant": "#3f4a3c",
+          "on-tertiary": "#ffffff",
+          "surface": "#faf8ff",
+          "on-tertiary-fixed-variant": "#0b513d"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin-desktop": "2rem",
+          "space-lg": "1rem",
+          "space-xl": "1.5rem",
+          "gutter-desktop": "1rem",
+          "margin": "1rem",
+          "gutter": "0.75rem",
+          "space-md": "0.75rem",
+          "space-sm": "0.5rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "title-md": ["Plus Jakarta Sans"],
+          "body-sm": ["Inter"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-xs": ["Inter"],
+          "body-md": ["Inter"],
+          "label-lg": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Inter"]
+        },
+        "fontSize": {
+          "title-md": ["15px", {"lineHeight": "20px", "fontWeight": "600"}],
+          "body-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+          "headline-lg": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+          "headline-md": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "label-xs": ["9px", {"lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "800"}],
+          "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "label-lg": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "700"}],
+          "label-md": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "700"}],
+          "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+          "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+        }
+      }
+    }
+  };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="Kirana-Mart Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCLWfnA6IZV691HHXebIqUTAlNvRLNcZMM1jmC7UdABAVe7XjeSEBKYQrsz2ihtlH4Vthj9gV4IWad_yR3r5UmgmTBFnMhyUrsNwu_eJxx-isWBIJsQXqiRquLN08x3P7NCZ-TXUJPYl1F-bgumd5aWo_ggNoTCOBS2y9Th8qUJjsaxy24nkncmyqy5tYWHEJ5iGFWc3h-o5U_tsdgDwtnW9WEfSeWqsoNa7-CzF1w"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary-container leading-none tracking-tight">Kirana-Mart</span><span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mt-0.5">Category Listing</span></div></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full text-primary-container font-label-md text-label-md"><span class="material-symbols-outlined text-sm">bolt</span><span>10 MINS</span></div><button class="min-w-[44px] min-h-[44px] flex items-center justify-center p-1 rounded-full text-on-surface-variant hover:text-primary-container"><span class="material-symbols-outlined text-[24px]">search</span></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full relative">
+<!-- Top Category Context & Radius Controls -->
+<section class="bg-surface-container-lowest px-margin pt-space-sm pb-space-md shadow-sm">
+<!-- Back + Header Details -->
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<button aria-label="Go back" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex flex-col min-w-0">
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate leading-tight">Dairy, Bread &amp; Eggs</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">248 items across 8 local stores</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+<!-- Search / Filter Input Bar -->
+<div class="relative flex items-center mb-space-sm">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-10 bg-surface rounded-full text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:bg-surface-container-low transition-all" placeholder="Filter in Dairy or search all stores..." type="text"/>
+<button class="absolute right-3 text-primary-container p-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<!-- Store Radius Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-label-xs font-label-xs">
+<span class="text-on-surface-variant shrink-0 flex items-center gap-0.5 mr-0.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">near_me</span>Radius:
+      </span>
+<button class="shrink-0 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors">
+        3 km (10-15m)
+      </button>
+<button class="shrink-0 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors">
+        5 km (15-20m)
+      </button>
+<button class="shrink-0 px-3 py-1 rounded-full bg-primary-container text-on-primary font-bold shadow-[0_2px_8px_-2px_rgba(12,131,31,0.4)] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-ping"></span>
+        10 km · ETA 22-28m
+      </button>
+<button class="shrink-0 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors">
+        15 km (35-45m)
+      </button>
+</div>
+</section>
+<!-- Horizontal Scroll Subcategory Filter Pills -->
+<section class="bg-surface-container-lowest py-space-sm px-margin shadow-[0_2px_6px_rgba(0,0,0,0.02)] sticky top-16 z-30">
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar">
+<!-- Active Pill -->
+<button class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm">
+<span>All</span>
+<span class="bg-on-primary/20 text-on-primary px-1.5 py-0.2 rounded-full font-label-xs text-label-xs">248</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-tertiary">water_drop</span>
+<span>Milk</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lunch_dining</span>
+<span>Paneer &amp; Curd</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-secondary">bakery_dining</span>
+<span>Bread &amp; Buns</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-secondary">cookie</span>
+<span>Butter &amp; Cheese</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-tertiary">egg</span>
+<span>Farm Eggs</span>
+</button>
+</div>
+</section>
+<!-- Filter & Sorting Meta Strip -->
+<section class="px-margin pt-space-md pb-space-xs flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary-container shrink-0">speed</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+        Sorted by: <span class="font-label-md text-label-md text-on-surface">Fastest Delivery (HAL Darkstore)</span>
+</p>
+</div>
+<button class="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Filters</span>
+<span class="w-4 h-4 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-xs text-label-xs">1</span>
+</button>
+</section>
+<!-- Product Card Grid (2-Columns) -->
+<section class="px-margin py-space-sm">
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Item 1: Amul Taaza -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<!-- Image Container with Offer Tag -->
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<span class="absolute top-2 left-2 z-10 bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
+              6% OFF
+            </span>
+<img class="w-full h-full object-contain p-2" data-alt="Product photograph of Amul Taaza 1 Litre Homogenised Toned Milk carton sitting on a clean minimal surface, soft daylight lighting, authentic Indian grocery store item, vibrant green and white branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzv0ISe1fFC5rFxlrF7GPREZ-LCD--qBlc9AOuh6nIUg3lEAVyxzK0onOgUblgUZ4eM10CdWTMKEf32iis7n43sBQGWR058H8JmHu6SFF4VFmaDmM_J1-VK1javdT9D0_dub7oLKmmfcjL8KnSCw4KhaeTpuOyFuvybhAky8DBfuUjZj9E2McQxL8o4-8E5hzxGIj_JpcOh7dNG6b7GECSh35bv6ubwFeW4MEueeLUIx-9W3ro1HevDxRklYEzMg"/>
+</div>
+<!-- Proximity & Store Note -->
+<div class="flex items-center gap-1 text-primary-container font-label-xs text-label-xs font-bold mb-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+<span class="truncate">10 mins · 4 stores nearby</span>
+</div>
+<!-- Item Titles -->
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">1 L</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Amul Taaza Homogenised Toned Milk
+          </h2>
+</div>
+<!-- Price & CTA -->
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹54</span>
+<span class="font-body-sm text-body-sm text-outline line-through">₹57</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary-container font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] hover:bg-surface-container-low active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</article>
+<!-- Item 2: Nandini GoodLife Pure Cow Milk (Stepper Active) -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<img class="w-full h-full object-contain p-2" data-alt="Crisp studio product shot of Nandini GoodLife Pure Cow Milk 500ml tetrapack pouch with blue and white packaging, crisp condensation droplets, Indian dairy product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX0RUl_Yq-HVELUZgremkOTbFPt5SM9IMpHg49HGXdNXxg07jYFi8P4csZ78NCbLwFZ4ONoWizvmds48U1jyeOl6UbDUlrrH7r-D1aw5k3R2O_WX0jd2uBeB4WaQAh41FzlVe8dO567cPvx8IYnD7PTDatbnJbU7ZnRqm3hWOiqnmfKDe22cf36I5scCtmDbYaopay_rI81i8-GrMmDJF8lDr-p_PXRc0JSh4Z2qXUgIWiXdJd5tpiI5To_3b3sw"/>
+</div>
+<div class="flex items-center gap-1 text-primary-container font-label-xs text-label-xs font-bold mb-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+<span class="truncate">12 mins · 6 stores nearby</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">500 ml</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Nandini GoodLife Pure Cow Milk
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹32</span>
+</div>
+<!-- Emerald Stepper -->
+<div class="flex items-center justify-between bg-primary-container text-on-primary rounded-full px-2 py-1 shadow-[0_3px_10px_rgba(12,131,31,0.3)]">
+<button class="w-5 h-5 flex items-center justify-center font-bold text-base active:opacity-70 leading-none">−</button>
+<span class="px-2 font-label-lg text-label-lg font-extrabold">2</span>
+<button class="w-5 h-5 flex items-center justify-center font-bold text-base active:opacity-70 leading-none">+</button>
+</div>
+</div>
+</article>
+<!-- Item 3: Mother Dairy Curd -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<span class="absolute top-2 left-2 z-10 bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
+              10% OFF
+            </span>
+<img class="w-full h-full object-contain p-2" data-alt="Commercial shot of Mother Dairy Classic Curd Dahi round 400g tub packaging with blue foil lid on clean cool gradient background, traditional Indian yogurt container." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrbJvsWmXk1O95ztqbNpwPAb_HL2J4toUP1YlWLndjqIHLgeea-r59eZiTMWPZfR2RDwYqF7NJ0h2IHAEmOZEBSj5U7GzLjHee0EHLooCw87m1me7hz_FNT0fIsIQdvk-sFjc3dWibjhc7fs6t4WIbYjMJjXUDKqgy84qM7zHarE_eqa2oOxToXu4Iowv8SIiccDClKbC8uYU3iKc__886h1CL6jiROAixeCeeKzGeqwSk342sW8kTxcLIn2d5lg"/>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-xs text-label-xs font-medium mb-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">store</span>
+<span class="truncate">3 stores nearby</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">400 g</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Mother Dairy Classic Curd / Dahi
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹45</span>
+<span class="font-body-sm text-body-sm text-outline line-through">₹50</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary-container font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] hover:bg-surface-container-low active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</article>
+<!-- Item 4: Amul Salted Butter -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<img class="w-full h-full object-contain p-2" data-alt="Iconic yellow Amul Salted Butter 100g cardboard box packaging with the classic polka-dot butter girl, high contrast Indian quick-commerce product visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM_N-nammlzs1tdMVHtOEy0-ht2fg04-XX7_W7G_zzo-ZSVKCAMWxlUSfa43iZgTJMgAweVeMFMCJZ_AOIUUlN4wIni2bZO9OCxo0EOfHDcCfR81JstobTmfxBHhHUvtezw4NiV2tiPP0v4CHgdX39qmJfOqbxJQGG0Kg7385ZOKzGzmZ8MgQzfFoXxx_mywPrsYHHxBIT3Rhym9Mdx7Z5jtLMMPXoRvVdRYbVv1kGSKe3oRDVu3_vh15UJ_zM2Q"/>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-xs text-label-xs font-bold mb-1">
+<span class="material-symbols-outlined text-[13px]">trending_up</span>
+<span class="truncate">Fastest moving · 5 stores</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">100 g</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Amul Pasteurised Salted Butter
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹58</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary-container font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] hover:bg-surface-container-low active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</article>
+<!-- Item 5: Harvest Gold White Bread -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<span class="absolute top-2 left-2 z-10 bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
+              5% OFF
+            </span>
+<img class="w-full h-full object-contain p-2" data-alt="Packet of Harvest Gold Sandwich White Bread 400g in clear polybag with red and yellow graphics, fresh fluffy bakery loaf on clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7_NSdKEVBnO401piaUSo3uL5vVk4an3EBNKF-I7DJ3DoTRijW2hm1OlOYRf2uqiKvqmaWxP4W5qh6IaR1-DwgeaSkvcVWLoL7FI-ZSxr1Qxx8qWmnfvuznfhuZHwcjTRX2lv7MVEKYBMNI4t4yDZ3Z9nQlTpS0IUMaD1WhDEPOAFSQtKsoHfdM9r3eVN1LzVASpQN59RvHZBlKhW3f6z24lCBko9P123xn3tdQqk5SmJBTnktNBKYsmK70VeFcQ"/>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label-xs text-label-xs font-semibold mb-1">
+<span class="material-symbols-outlined text-[13px]">local_fire_department</span>
+<span class="truncate">Freshly baked today · 3 stores</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">400 g</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Harvest Gold White Bread
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹40</span>
+<span class="font-body-sm text-body-sm text-outline line-through">₹42</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary-container font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] hover:bg-surface-container-low active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</article>
+<!-- Item 6: Fresh Farm Brown Eggs (Pack of 6) - Stepper Active -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<span class="absolute top-2 left-2 z-10 bg-tertiary-container text-on-tertiary-container font-label-xs text-label-xs font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
+              PROTEIN PACK
+            </span>
+<img class="w-full h-full object-contain p-2" data-alt="Molded pulp egg carton with 6 fresh farm brown eggs, stamped quality seals, natural soft shadow studio lighting, clean Indian grocery e-commerce presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwrC1H2b--LilkOp8h7Y6YYXSnC439ClQSjtTz-MPkwoBphT4kb_Vr2Ffmt80FuLcZ55gnR4vGlbIJlts4kzTPhbLj-P6B1iDM4Fk_qlYbHj_AvF0z64BpxJZIuZFXFcn8TOIRTLpAM8Aj14BYCu1uepdONm8A_WHqtdXtrygXay_age_8SVyVT0BmPO6HHtAO0c93UsOORo_uE0bi7fuKFTCSssZpOw1-kJYVIbououVW9IzIXFMdlEHaDSsOUg"/>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-xs text-label-xs font-medium mb-1">
+<span class="material-symbols-outlined text-[13px] text-primary">eco</span>
+<span class="truncate">Cruelty-free · 2 stores</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">6 pcs</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Fresh Farm Brown Eggs
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹62</span>
+<span class="font-body-sm text-body-sm text-outline line-through">₹70</span>
+</div>
+<div class="flex items-center justify-between bg-primary-container text-on-primary rounded-full px-2 py-1 shadow-[0_3px_10px_rgba(12,131,31,0.3)]">
+<button class="w-5 h-5 flex items-center justify-center font-bold text-base active:opacity-70 leading-none">−</button>
+<span class="px-2 font-label-lg text-label-lg font-extrabold">1</span>
+<button class="w-5 h-5 flex items-center justify-center font-bold text-base active:opacity-70 leading-none">+</button>
+</div>
+</div>
+</article>
+<!-- Item 7: Milky Mist Fresh Paneer Cube -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<img class="w-full h-full object-contain p-2" data-alt="Milky Mist fresh vacuum-sealed Paneer 200g block pack with fresh mint garnish graphics and green logo details, authentic dairy product packshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxTjamb9Va3WqKUrfEPgOEDN_x9tXaB_LcK6a_ZLq2XgK1n95nkaYQ6I3nUHHjiLDmReNMp8I1_Swvv8cMGD024wqJ-uDoGVFgcDBvz_9MsfwdR5GQDFPyJclGfCQ-UiGLn8_xNqdNkgxMryaZ0baiD3CPX31PohmvmyzYlHQGbQPMeeb9zVBWiiKd512llNvgYKZb-MIkwAclKgSvtAVPvV56xMI480GczbEOogwIB-zK1Gdre4GDP6ndwrQb7Q"/>
+</div>
+<div class="flex items-center gap-1 text-tertiary-container font-label-xs text-label-xs font-semibold mb-1">
+<span class="material-symbols-outlined text-[13px]">ac_unit</span>
+<span class="truncate">Chilled storage · 4 stores</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">200 g</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Milky Mist Fresh Paneer Cube
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹88</span>
+<span class="font-body-sm text-body-sm text-outline line-through">₹95</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary-container font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] hover:bg-surface-container-low active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</article>
+<!-- Item 8: Britannia Cheese Slices -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div>
+<div class="relative w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden mb-space-xs">
+<img class="w-full h-full object-contain p-2" data-alt="Package of Britannia Cheese Slices 10 slices 200g wrapper with yellow cheese slice illustration and signature Britannia branding on pristine white stage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx2pIAM_aX2eZVcaIx165u7PWfpYJadwstKPUhEtBLd8PMN-HDc8VYwxM3H1hfOfUcVarLB35A4IVNaMqvBCjh5lFP2a4dIX1TpRJPph4jALuyLWO7EY5rpqh1my1BiiAytIJKLeAEgZSpFw-iKyesV3kJSfjOBdVTkM3YI7KourQsOz3rMrpaKq1lIkU7Ct3bhrZM8ouYgZcfTc6Q21X0PKbDuAhX8TO-QgRNZ0Be1BRWtG4uDUpBv7bXrhlYEg"/>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-xs text-label-xs font-medium mb-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">store</span>
+<span class="truncate">4 stores nearby</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">10 slices (200 g)</p>
+<h2 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-snug mb-space-xs">
+            Britannia Classic Cheese Slices
+          </h2>
+</div>
+<div class="flex items-end justify-between gap-1 pt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹135</span>
+<span class="font-body-sm text-body-sm text-outline line-through">₹150</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary-container font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] hover:bg-surface-container-low active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Sponsored & Promoted Horizontal Strip -->
+<section class="mt-space-md py-space-md bg-surface-container-low">
+<div class="px-margin flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface">Sponsored &amp; Promoted</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-[9px] font-extrabold px-1.5 py-0.5 rounded tracking-wider uppercase">Ad</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface text-[16px] flex items-center">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+<!-- Promoted Horizontal Scroll -->
+<div class="flex gap-space-sm overflow-x-auto px-margin no-scrollbar pb-1">
+<!-- Promoted Item 1: Epigamia -->
+<div class="shrink-0 w-64 bg-surface-container-lowest rounded-2xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex gap-space-sm items-start">
+<div class="relative w-20 h-20 rounded-xl bg-surface-container-high shrink-0 overflow-hidden">
+<span class="absolute top-1 left-1 bg-secondary text-on-secondary font-label-xs text-label-xs font-bold px-1 rounded">BOGO</span>
+<img class="w-full h-full object-contain p-1" data-alt="Epigamia Artisanal Greek Yogurt duo pack with blueberry and mango flavours on clean modern pastel background, gourmet dairy styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAArgP8ELk7JXsaHDhdhw6IMwMrBLVwuMZzX-w-ER6MCJyJg_wxv7d56LUP86qspWs8Z1h_4NpnFShpcx1lPGCBCUbalXqgb0k1c8kOvpfFkBrDLpJCSgv_SiL6obcdLy4z7quTfD4q7NMxOqJFlPCWuw0UeONFHlGGgrN-01Dr35GHGQEMPJ9p6vkyFsNDr-Xw7cMi93hxWkThh2YE0AOQe5N7KsRvEcqe-_gCZOBj-Bn_jMVv_2t2fHTYbLRpLA"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-xs text-label-xs text-tertiary font-bold truncate">Near 100ft Road Store</p>
+<h4 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-tight">Epigamia Greek Yogurt (Blueberry &amp; Mango)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">2 × 90 g</p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-space-sm pt-space-xs">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹90</span>
+<span class="font-label-xs text-label-xs text-secondary-container font-extrabold ml-1">Buy 1 Get 1 Free</span>
+</div>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest text-primary-container font-label-md text-label-md font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</div>
+<!-- Promoted Item 2: Country Delight Pure Buffalo Ghee -->
+<div class="shrink-0 w-64 bg-surface-container-lowest rounded-2xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex gap-space-sm items-start">
+<div class="relative w-20 h-20 rounded-xl bg-surface-container-high shrink-0 overflow-hidden">
+<span class="absolute top-1 left-1 bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-bold px-1 rounded">15% OFF</span>
+<img class="w-full h-full object-contain p-1" data-alt="Glass jar of Country Delight Pure Buffalo Ghee 500ml with golden rich texture and natural green lid, premium dairy shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4UDfdlKLatIwcrPF7HlDWR_X56MIsPNQBbdEeOasdUA0T95rYpOTuZsmF-s1EvKLfcETk83X3UGX_iaUSwtMNaCWLd5nQOyfa7xW2nfXQL1swdTixwcmAduWxcqIhV7SM3rtDFAhKuhZmYqaH2wt3wmGlpbvErW52PzM3e6d6Tf-DQ-QcnJdVaFJ4RhKFfqwhm8gz1jFAQ3seD4btwRLjltwlvk5zEya9-Vu5mzLrjXgu3tSc9LK_FMZKcDKzyg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-xs text-label-xs text-primary-container font-bold truncate">⚡ 15m Delivery</p>
+<h4 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-tight">Country Delight Pure Buffalo Ghee</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">500 ml</p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-space-sm pt-space-xs">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹480</span>
+<span class="font-body-sm text-body-sm text-outline line-through ml-1">₹565</span>
+</div>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest text-primary-container font-label-md text-label-md font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</div>
+<!-- Promoted Item 3: Akshayakalpa Organic Artisanal Butter -->
+<div class="shrink-0 w-64 bg-surface-container-lowest rounded-2xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex gap-space-sm items-start">
+<div class="relative w-20 h-20 rounded-xl bg-surface-container-high shrink-0 overflow-hidden">
+<img class="w-full h-full object-contain p-1" data-alt="Akshayakalpa Organic Artisanal Salted Butter 200g tub made from grass-fed cows, rustic eco-friendly Indian organic brand styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-nlHFw-7SHRrEUHb2dRkuQ5w1XBKS0z_flMyxy5EPSncwLfJtMmmOOR0MGtIRiN-jIftH3T-VSSsB6_NNYypnnf_pCZ7Ya02c8BYOJVc7ixrY6NBbq2lK_FsJeOmDh0oFM44I3jTEPWxxWL2y2lZl95Z_9O9ZaZQ5d3TP6NMC62sWtLlN7KbEz6M5aWpH0xCQcBCYpnk6ZVJYopElMxJu6lJDbRuqFujPHB1PtXoOeAUC6nYuuM_XyFr1GRK-4g"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-xs text-label-xs text-tertiary-container font-bold truncate">Certified Organic</p>
+<h4 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-tight">Akshayakalpa Organic Butter</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">200 g</p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-space-sm pt-space-xs">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₹195</span>
+</div>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest text-primary-container font-label-md text-label-md font-bold shadow-[0_2px_8px_rgba(12,131,31,0.18)] active:scale-95 transition-all">
+            + ADD
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Safe buffer spacer to clear floating bottom cart bar -->
+<div class="h-24 w-full"></div>
+<!-- Floating Sticky Instant Cart Bar -->
+<aside class="fixed bottom-16 left-0 right-0 z-40 px-margin pointer-events-none pb-2">
+<div class="max-w-md mx-auto w-full bg-primary-container text-on-primary rounded-2xl p-space-sm flex items-center justify-between shadow-[0_8px_24px_rgba(12,131,31,0.45)] pointer-events-auto transition-transform active:scale-[0.99]">
+<!-- Left Cart Info -->
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-on-primary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[22px]">shopping_bag</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold tracking-tight truncate leading-tight text-on-primary">
+            2 items · ₹128
+          </span>
+<span class="font-label-xs text-label-xs text-on-primary-container font-semibold truncate flex items-center gap-0.5 mt-0.5">
+            🛵 FREE Delivery Unlocked!
+          </span>
+</div>
+</div>
+<!-- Right Action CTA -->
+<button class="flex items-center gap-1.5 px-4 py-2 bg-surface-container-lowest text-primary-container rounded-full font-label-lg text-label-lg font-extrabold shadow-sm active:opacity-90">
+<span>View Cart</span>
+<span class="material-symbols-outlined text-[16px] animate-pulse">arrow_forward</span>
+</button>
+</div>
+</aside>
+</div>
+<script>
+  // Simple micro-interaction for subcategory selection
+  document.addEventListener('DOMContentLoaded', () => {
+    const subcategoryPills = document.querySelectorAll('section:nth-of-type(2) button');
+    subcategoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        subcategoryPills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary');
+          p.classList.add('bg-surface-container', 'text-on-surface');
+        });
+        pill.classList.remove('bg-surface-container', 'text-on-surface');
+        pill.classList.add('bg-primary-container', 'text-on-primary');
+      });
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-bold"><div class="flex items-center justify-around h-16 px-gutter"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="kirana-mart-customer-home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-md text-label-md">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] transition-colors text-primary-container font-bold" data-path="category-listing" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-md text-label-md">Categories</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="order-history" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-md text-label-md">Orders</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="customer-support" href="#"><span class="material-symbols-outlined text-[22px]">support_agent</span><span class="font-label-md text-label-md">Support</span></a></div></nav></body></html>
