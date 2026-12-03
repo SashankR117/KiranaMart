@@ -12,7 +12,6 @@ import {
   Radio,
   RefreshCw,
   ShieldCheck,
-  Store,
   Upload,
   X,
   Zap,
@@ -36,14 +35,16 @@ interface SellerWorkspaceProps {
 type SellerTab = "insights" | "inventory" | "orders";
 
 const PICTURE_PRESETS = [
-  { label: "Toor Dal", url: "/products/dal.svg", category: "Atta, Rice & Dal" },
-  { label: "Milk Pack", url: "/products/milk.svg", category: "Dairy & Bread" },
-  { label: "MP Atta", url: "/products/atta.svg", category: "Atta, Rice & Dal" },
-  { label: "Bananas", url: "/products/bananas.svg", category: "Vegetables & Fruits" },
-  { label: "Snacks", url: "/products/bhujia.svg", category: "Snacks & Munchies" },
-  { label: "Cold Brew", url: "/products/coldbrew.svg", category: "Cold Drinks & Juices" },
-  { label: "Granola", url: "/products/granola.svg", category: "Breakfast & Instant" },
-  { label: "Handwash", url: "/products/handwash.svg", category: "Personal Care" },
+  { label: "Toor Dal", url: "/products/dal.png", category: "Atta, Rice & Dal" },
+  { label: "Milk Pack", url: "/products/milk.png", category: "Dairy & Bread" },
+  { label: "MP Atta", url: "/products/atta.png", category: "Atta, Rice & Dal" },
+  { label: "Bananas", url: "/products/bananas.png", category: "Vegetables & Fruits" },
+  { label: "Snacks", url: "/products/bhujia.png", category: "Snacks & Munchies" },
+  { label: "Cold Brew", url: "/products/coldbrew.png", category: "Cold Drinks & Juices" },
+  { label: "Granola", url: "/products/granola.png", category: "Breakfast & Instant" },
+  { label: "Handwash", url: "/products/handwash.png", category: "Personal Care" },
+  { label: "A2 Ghee", url: "/products/ghee.png", category: "Dairy & Bread" },
+  { label: "Brown Eggs", url: "/products/eggs.png", category: "Breakfast & Instant" },
 ];
 
 const CATEGORIES = [
@@ -76,7 +77,7 @@ export function SellerWorkspace({
   const [itemName, setItemName] = useState("");
   const [category, setCategory] = useState("Atta, Rice & Dal");
   const [unit, setUnit] = useState("1 kg");
-  const [imageUrl, setImageUrl] = useState("/products/dal.svg");
+  const [imageUrl, setImageUrl] = useState("/products/dal.png");
   const [sellPrice, setSellPrice] = useState("165");
   const [costPrice, setCostPrice] = useState("132");
   const [marginPct, setMarginPct] = useState("20.0");
@@ -286,9 +287,11 @@ export function SellerWorkspace({
         <div className="max-w-4xl mx-auto px-4 py-3 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-[#0C831F] text-white flex items-center justify-center shrink-0">
-                <Store className="w-5 h-5" />
-              </div>
+              <img
+                src={store.image_url || "/stores/store_sharma.png"}
+                alt={store.name}
+                className="w-11 h-11 rounded-2xl object-cover border border-slate-200 shrink-0"
+              />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h1 className="font-display font-extrabold text-sm sm:text-base text-slate-900 truncate">

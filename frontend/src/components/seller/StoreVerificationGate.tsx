@@ -107,22 +107,29 @@ export function StoreVerificationGate({
                   key={store.id}
                   onClick={() => handleSelectDummy(store)}
                   disabled={busyId !== null}
-                  className="text-left rounded-2xl border border-slate-200 hover:border-[#0C831F] bg-[#F8FAFC] hover:bg-emerald-50/40 p-4 transition cursor-pointer"
+                  className="text-left rounded-2xl border border-slate-200 hover:border-[#0C831F] bg-[#F8FAFC] hover:bg-emerald-50/40 overflow-hidden transition cursor-pointer"
                 >
-                  <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <span className="font-display font-bold text-sm text-slate-900">
-                      {store.name}
-                    </span>
-                    <ShieldCheck className="w-4 h-4 text-[#0C831F] shrink-0" />
-                  </div>
-                  <p className="text-xs text-slate-500 line-clamp-1 mb-2.5">{store.address}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-700">
-                      ID: {store.verifiable_store_id}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-[10px] font-bold text-[#064E3B]">
-                      No: {store.verifiable_store_number}
-                    </span>
+                  <img
+                    src={store.image_url || "/stores/store_sharma.png"}
+                    alt={store.name}
+                    className="w-full h-28 object-cover border-b border-slate-200"
+                  />
+                  <div className="p-3.5">
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <span className="font-display font-bold text-sm text-slate-900">
+                        {store.name}
+                      </span>
+                      <ShieldCheck className="w-4 h-4 text-[#0C831F] shrink-0" />
+                    </div>
+                    <p className="text-xs text-slate-500 line-clamp-1 mb-2.5">{store.address}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-700">
+                        ID: {store.verifiable_store_id}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-[10px] font-bold text-[#064E3B]">
+                        No: {store.verifiable_store_number}
+                      </span>
+                    </div>
                   </div>
                 </button>
               ))}

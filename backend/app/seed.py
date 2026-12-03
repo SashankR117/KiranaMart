@@ -42,6 +42,7 @@ async def _run_seed(db: AsyncSession) -> None:
             "lng": 77.6020,  # ~1.2 km
             "verifiable_store_number": "KM-VER-2026-014",
             "verifiable_store_id": "STR-BLR-014",
+            "image_url": "/stores/store_sharma.png",
             "rating": 4.9,
         },
         {
@@ -53,6 +54,7 @@ async def _run_seed(db: AsyncSession) -> None:
             "lng": 77.6110,  # ~2.4 km
             "verifiable_store_number": "KM-VER-2026-021",
             "verifiable_store_id": "STR-BLR-021",
+            "image_url": "/stores/store_lakshmi.png",
             "rating": 4.7,
         },
         {
@@ -64,6 +66,7 @@ async def _run_seed(db: AsyncSession) -> None:
             "lng": 77.6080,  # ~4.3 km (unlocked at 5km+)
             "verifiable_store_number": "KM-VER-2026-037",
             "verifiable_store_id": "STR-BLR-037",
+            "image_url": "/stores/store_balaji.png",
             "rating": 4.6,
         },
         {
@@ -75,6 +78,7 @@ async def _run_seed(db: AsyncSession) -> None:
             "lng": 77.6480,  # ~8.3 km (unlocked at 10km+)
             "verifiable_store_number": "KM-VER-2026-052",
             "verifiable_store_id": "STR-BLR-052",
+            "image_url": "/stores/store_venkateshwara.png",
             "rating": 4.8,
         },
         {
@@ -86,6 +90,7 @@ async def _run_seed(db: AsyncSession) -> None:
             "lng": 77.7105,  # ~12.6 km (unlocked at 15km)
             "verifiable_store_number": "KM-VER-2026-088",
             "verifiable_store_id": "STR-BLR-088",
+            "image_url": "/stores/store_metrofresh.png",
             "rating": 4.9,
         },
     ]
@@ -102,6 +107,7 @@ async def _run_seed(db: AsyncSession) -> None:
             verifiable_store_number=spec["verifiable_store_number"],
             verifiable_store_id=spec["verifiable_store_id"],
             verification_status="verified",
+            image_url=spec["image_url"],
             rating=spec["rating"],
         )
         db.add(store)
@@ -112,73 +118,73 @@ async def _run_seed(db: AsyncSession) -> None:
     # Catalog items mapped across concentric stores so radius changes clearly reshuffle & unlock stock/prices
     products_spec = [
         # Vegetables & Fruits
-        ("Farm Fresh Cavendish Bananas", "Vegetables & Fruits", "FarmFresh", "500 g", "/products/bananas.svg", 45, False, None,
+        ("Farm Fresh Cavendish Bananas", "Vegetables & Fruits", "FarmFresh", "500 g", "/products/bananas.png", 45, False, None,
          [("sharma", 36, 26, 28), ("lakshmi", 38, 28, 18), ("balaji", 34, 24, 35)]),
-        ("Desi Hybrid Tomatoes", "Vegetables & Fruits", "Local Farm", "500 g", "/products/tomatoes.svg", 38, False, None,
+        ("Desi Hybrid Tomatoes", "Vegetables & Fruits", "Local Farm", "500 g", "/products/tomatoes.png", 38, False, None,
          [("sharma", 28, 20, 40), ("lakshmi", 29, 21, 25)]),
-        ("Red Nashik Onions", "Vegetables & Fruits", "Local Farm", "1 kg", "/products/onions.svg", 55, False, None,
+        ("Red Nashik Onions", "Vegetables & Fruits", "Local Farm", "1 kg", "/products/onions.png", 55, False, None,
          [("sharma", 44, 33, 30), ("balaji", 41, 31, 45), ("venkateshwara", 38, 29, 80)]),
 
         # Dairy & Bread
-        ("Amul Taaza Toned Milk", "Dairy & Bread", "Amul", "1 L", "/products/milk.svg", 57, False, None,
+        ("Amul Taaza Toned Milk", "Dairy & Bread", "Amul", "1 L", "/products/milk.png", 57, False, None,
          [("sharma", 54, 46, 24), ("lakshmi", 55, 47, 30), ("balaji", 53, 45, 40)]),
-        ("Nandini GoodLife Cow Milk", "Dairy & Bread", "Nandini", "500 ml", "/products/milk_pouch.svg", 34, False, None,
+        ("Nandini GoodLife Cow Milk", "Dairy & Bread", "Nandini", "500 ml", "/products/milk_pouch.png", 34, False, None,
          [("sharma", 31, 25, 36), ("venkateshwara", 29, 24, 50)]),
-        ("Mother Dairy Classic Curd", "Dairy & Bread", "Mother Dairy", "400 g", "/products/curd.svg", 50, False, None,
+        ("Mother Dairy Classic Curd", "Dairy & Bread", "Mother Dairy", "400 g", "/products/curd.png", 50, False, None,
          [("sharma", 45, 36, 18), ("lakshmi", 46, 37, 22)]),
-        ("Milky Mist Fresh Paneer", "Dairy & Bread", "Milky Mist", "200 g", "/products/paneer.svg", 95, False, None,
+        ("Milky Mist Fresh Paneer", "Dairy & Bread", "Milky Mist", "200 g", "/products/paneer.png", 95, False, None,
          [("sharma", 88, 70, 14), ("balaji", 85, 68, 20)]),
-        ("Harvest Gold White Bread", "Dairy & Bread", "Harvest Gold", "400 g", "/products/bread.svg", 45, False, None,
+        ("Harvest Gold White Bread", "Dairy & Bread", "Harvest Gold", "400 g", "/products/bread.png", 45, False, None,
          [("sharma", 40, 31, 12), ("lakshmi", 42, 33, 15)]),
 
         # Atta, Rice & Dal
-        ("Aashirvaad Superior MP Atta", "Atta, Rice & Dal", "Aashirvaad", "5 kg", "/products/atta.svg", 285, False, None,
+        ("Aashirvaad Superior MP Atta", "Atta, Rice & Dal", "Aashirvaad", "5 kg", "/products/atta.png", 285, False, None,
          [("sharma", 248, 205, 18), ("balaji", 242, 200, 22), ("venkateshwara", 232, 194, 45)]),
-        ("India Gate Basmati Rice", "Atta, Rice & Dal", "India Gate", "5 kg", "/products/rice.svg", 580, False, None,
+        ("India Gate Basmati Rice", "Atta, Rice & Dal", "India Gate", "5 kg", "/products/rice.png", 580, False, None,
          [("lakshmi", 510, 430, 16), ("venkateshwara", 485, 412, 35)]),
-        ("Organic Unpolished Toor Dal", "Atta, Rice & Dal", "Tata Sampann", "1 kg", "/products/dal.svg", 185, False, None,
+        ("Organic Unpolished Toor Dal", "Atta, Rice & Dal", "Tata Sampann", "1 kg", "/products/dal.png", 185, False, None,
          [("sharma", 162, 130, 25), ("venkateshwara", 154, 124, 40)]),
 
         # Snacks & Munchies
-        ("Haldiram's Bhujia Sev", "Snacks & Munchies", "Haldiram", "200 g", "/products/bhujia.svg", 60, False, None,
+        ("Haldiram's Bhujia Sev", "Snacks & Munchies", "Haldiram", "200 g", "/products/bhujia.png", 60, False, None,
          [("sharma", 55, 42, 22), ("lakshmi", 54, 42, 19)]),
-        ("Lay's India's Magic Masala", "Snacks & Munchies", "Lay's", "50 g", "/products/chips.svg", 20, False, None,
+        ("Lay's India's Magic Masala", "Snacks & Munchies", "Lay's", "50 g", "/products/chips.png", 20, False, None,
          [("sharma", 19, 15, 45), ("balaji", 18, 14, 60)]),
-        ("Roasted Himalayan Makhana", "Snacks & Munchies", "Farmley", "90 g", "/products/makhana.svg", 145, False, None,
+        ("Roasted Himalayan Makhana", "Snacks & Munchies", "Farmley", "90 g", "/products/makhana.png", 145, False, None,
          [("balaji", 125, 95, 16), ("metrofresh", 118, 90, 28)]),
 
         # Cold Drinks & Juices
-        ("Tender Coconut Water", "Cold Drinks & Juices", "Raw Pressery", "200 ml", "/products/coconut.svg", 65, False, None,
+        ("Tender Coconut Water", "Cold Drinks & Juices", "Raw Pressery", "200 ml", "/products/coconut.png", 65, False, None,
          [("sharma", 56, 42, 20), ("lakshmi", 58, 44, 15)]),
-        ("Paper Boat Aamras Mango", "Cold Drinks & Juices", "Paper Boat", "250 ml", "/products/juice.svg", 35, False, None,
+        ("Paper Boat Aamras Mango", "Cold Drinks & Juices", "Paper Boat", "250 ml", "/products/juice.png", 35, False, None,
          [("lakshmi", 30, 23, 30), ("balaji", 29, 22, 42)]),
 
         # Breakfast & Instant
-        ("Kellogg's Rolled Oats", "Breakfast & Instant", "Kellogg's", "500 g", "/products/oats.svg", 120, False, None,
+        ("Kellogg's Rolled Oats", "Breakfast & Instant", "Kellogg's", "500 g", "/products/oats.png", 120, False, None,
          [("sharma", 104, 82, 15), ("venkateshwara", 99, 78, 28)]),
-        ("Fresh Farm Brown Eggs", "Breakfast & Instant", "Keggs", "6 pcs", "/products/eggs.svg", 72, False, None,
+        ("Fresh Farm Brown Eggs", "Breakfast & Instant", "Keggs", "6 pcs", "/products/eggs.png", 72, False, None,
          [("sharma", 62, 48, 18), ("balaji", 60, 46, 24)]),
 
         # Personal Care
-        ("Dettol Liquid Handwash", "Personal Care", "Dettol", "200 ml", "/products/handwash.svg", 99, False, None,
+        ("Dettol Liquid Handwash", "Personal Care", "Dettol", "200 ml", "/products/handwash.png", 99, False, None,
          [("sharma", 89, 71, 16), ("lakshmi", 87, 70, 20)]),
-        ("Dove Cream Beauty Bar (3 Pack)", "Personal Care", "Dove", "3 × 100 g", "/products/soap.svg", 195, False, None,
+        ("Dove Cream Beauty Bar (3 Pack)", "Personal Care", "Dove", "3 × 100 g", "/products/soap.png", 195, False, None,
          [("balaji", 168, 138, 18), ("venkateshwara", 162, 134, 30)]),
 
         # Household & Cleaning
-        ("Surf Excel Easy Wash", "Household & Cleaning", "Surf Excel", "1 kg", "/products/detergent.svg", 155, False, None,
+        ("Surf Excel Easy Wash", "Household & Cleaning", "Surf Excel", "1 kg", "/products/detergent.png", 155, False, None,
          [("sharma", 136, 110, 22), ("venkateshwara", 129, 105, 50)]),
-        ("Vim Dishwash Lemon Gel", "Household & Cleaning", "Vim", "500 ml", "/products/dishwash.svg", 115, False, None,
+        ("Vim Dishwash Lemon Gel", "Household & Cleaning", "Vim", "500 ml", "/products/dishwash.png", 115, False, None,
          [("lakshmi", 99, 78, 24), ("balaji", 96, 76, 30)]),
 
         # Sponsored / Promoted Tail Items
-        ("Epigamia Greek Yogurt Duo", "Dairy & Bread", "Epigamia", "2 × 90 g", "/products/yogurt.svg", 120, True, "B2G1 FREE",
+        ("Epigamia Greek Yogurt Duo", "Dairy & Bread", "Epigamia", "2 × 90 g", "/products/yogurt.png", 120, True, "B2G1 FREE",
          [("sharma", 90, 68, 14), ("lakshmi", 88, 67, 16)]),
-        ("Sleepy Owl Cold Brew Cans", "Cold Drinks & Juices", "Sleepy Owl", "2 × 250 ml", "/products/coldbrew.svg", 220, True, "FLAT 25% OFF",
+        ("Sleepy Owl Cold Brew Cans", "Cold Drinks & Juices", "Sleepy Owl", "2 × 250 ml", "/products/coldbrew.png", 220, True, "FLAT 25% OFF",
          [("sharma", 165, 124, 12), ("balaji", 159, 120, 20)]),
-        ("Country Delight Pure A2 Ghee", "Dairy & Bread", "Country Delight", "500 ml", "/products/ghee.svg", 565, True, "SPONSORED DEAL",
+        ("Country Delight Pure A2 Ghee", "Dairy & Bread", "Country Delight", "500 ml", "/products/ghee.png", 565, True, "SPONSORED DEAL",
          [("balaji", 480, 390, 10), ("venkateshwara", 465, 380, 18)]),
-        ("Artisanal Millet Energy Granola", "Breakfast & Instant", "True Elements", "400 g", "/products/granola.svg", 349, True, "PROMOTED PICK",
+        ("Artisanal Millet Energy Granola", "Breakfast & Instant", "True Elements", "400 g", "/products/granola.png", 349, True, "PROMOTED PICK",
          [("metrofresh", 279, 210, 22), ("sharma", 289, 218, 9)]),
     ]
 

@@ -29,6 +29,7 @@ class StoreSummary(BaseModel):
     verifiable_store_number: str
     verifiable_store_id: str
     verification_status: str
+    image_url: str = "/stores/store_sharma.png"
     rating: float
 
 

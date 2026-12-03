@@ -372,9 +372,14 @@ export function CustomerScreen({
               </Text>
               <Text style={styles.heroSub}>{feed.reshuffle_seed_note}</Text>
             </View>
-            <View style={styles.heroRadiusBox}>
-              <Text style={styles.heroRadiusLabel}>RADIUS</Text>
-              <Text style={styles.heroRadiusValue}>{radius} km</Text>
+            <View style={styles.heroRight}>
+              <View style={styles.heroBasketBox}>
+                <ProductArtwork imageUrl="/products/promo_basket.png" name="Basket" size={48} borderRadius={12} />
+              </View>
+              <View style={styles.heroRadiusBox}>
+                <Text style={styles.heroRadiusLabel}>RADIUS</Text>
+                <Text style={styles.heroRadiusValue}>{radius} km</Text>
+              </View>
             </View>
           </View>
         )}
@@ -832,6 +837,12 @@ const styles = StyleSheet.create({
   heroBadgeText: { fontSize: 9, fontWeight: "900", color: COLORS.slate900 },
   heroTitle: { fontSize: 17, fontWeight: "800", color: COLORS.white },
   heroSub: { fontSize: 11, color: "#D1FAE5", marginTop: 3 },
+  heroRight: { flexDirection: "row", alignItems: "center", gap: 8 },
+  heroBasketBox: {
+    backgroundColor: "rgba(255,255,255,0.92)",
+    borderRadius: 14,
+    padding: 4,
+  },
   heroRadiusBox: {
     backgroundColor: "rgba(255,255,255,0.16)",
     borderRadius: 14,

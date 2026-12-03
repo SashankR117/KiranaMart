@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { createApiClient, createWsUrl, isLocalSocketTarget } from "../api/client";
 import { ProductArtwork } from "../components/ProductArtwork";
 import { COLORS, useResponsiveLayout } from "../theme";
@@ -32,14 +32,16 @@ interface SellerScreenProps {
 type SellerTab = "insights" | "inventory" | "orders";
 
 const PICTURE_PRESETS = [
-  { label: "Toor Dal", url: "/products/dal.svg", category: "Atta, Rice & Dal" },
-  { label: "Milk", url: "/products/milk.svg", category: "Dairy & Bread" },
-  { label: "MP Atta", url: "/products/atta.svg", category: "Atta, Rice & Dal" },
-  { label: "Bananas", url: "/products/bananas.svg", category: "Vegetables & Fruits" },
-  { label: "Snacks", url: "/products/bhujia.svg", category: "Snacks & Munchies" },
-  { label: "Cold Brew", url: "/products/coldbrew.svg", category: "Cold Drinks & Juices" },
-  { label: "Granola", url: "/products/granola.svg", category: "Breakfast & Instant" },
-  { label: "Handwash", url: "/products/handwash.svg", category: "Personal Care" },
+  { label: "Toor Dal", url: "/products/dal.png", category: "Atta, Rice & Dal" },
+  { label: "Milk", url: "/products/milk.png", category: "Dairy & Bread" },
+  { label: "MP Atta", url: "/products/atta.png", category: "Atta, Rice & Dal" },
+  { label: "Bananas", url: "/products/bananas.png", category: "Vegetables & Fruits" },
+  { label: "Snacks", url: "/products/bhujia.png", category: "Snacks & Munchies" },
+  { label: "Cold Brew", url: "/products/coldbrew.png", category: "Cold Drinks & Juices" },
+  { label: "Granola", url: "/products/granola.png", category: "Breakfast & Instant" },
+  { label: "Handwash", url: "/products/handwash.png", category: "Personal Care" },
+  { label: "A2 Ghee", url: "/products/ghee.png", category: "Dairy & Bread" },
+  { label: "Eggs", url: "/products/eggs.png", category: "Breakfast & Instant" },
 ];
 
 export function SellerScreen({
@@ -65,7 +67,7 @@ export function SellerScreen({
   const [itemName, setItemName] = useState("");
   const [category, setCategory] = useState("Atta, Rice & Dal");
   const [unit, setUnit] = useState("1 kg");
-  const [imageUrl, setImageUrl] = useState("/products/dal.svg");
+  const [imageUrl, setImageUrl] = useState("/products/dal.png");
   const [sellPrice, setSellPrice] = useState("165");
   const [costPrice, setCostPrice] = useState("132");
   const [marginPct, setMarginPct] = useState("20.0");
@@ -258,9 +260,13 @@ export function SellerScreen({
         <View style={[styles.headerInner, { maxWidth: maxContainerWidth, paddingHorizontal: horizontalPad }]}>
           <View style={styles.topRow}>
             <View style={styles.storeLeft}>
-              <View style={styles.storeIcon}>
-                <MaterialCommunityIcons name="store" size={20} color={COLORS.white} />
-              </View>
+              <ProductArtwork
+                imageUrl={store.image_url || "/stores/store_sharma.png"}
+                name={store.name}
+                category="store"
+                size={42}
+                borderRadius={12}
+              />
               <View style={{ flex: 1 }}>
                 <View style={styles.storeTitleRow}>
                   <Text style={styles.storeName} numberOfLines={1}>

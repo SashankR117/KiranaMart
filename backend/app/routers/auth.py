@@ -31,6 +31,7 @@ def _to_store_summary(store: Store) -> StoreSummary:
         verifiable_store_number=store.verifiable_store_number,
         verifiable_store_id=store.verifiable_store_id,
         verification_status=store.verification_status,
+        image_url=store.image_url or "/stores/store_sharma.png",
         rating=store.rating,
     )
 
@@ -132,6 +133,7 @@ async def verify_store_address(
         verifiable_store_number=store_number,
         verifiable_store_id=store_code,
         verification_status="verified",
+        image_url="/stores/store_sharma.png",
         rating=4.8,
         is_active=True,
     )

@@ -38,6 +38,7 @@ class Store(Base):
     verifiable_store_number: Mapped[str] = mapped_column(String(40), unique=True, index=True)
     verifiable_store_id: Mapped[str] = mapped_column(String(40), unique=True, index=True)
     verification_status: Mapped[str] = mapped_column(String(20), default="verified")
+    image_url: Mapped[str] = mapped_column(Text, default="/stores/store_sharma.png")
     rating: Mapped[float] = mapped_column(Float, default=4.7)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

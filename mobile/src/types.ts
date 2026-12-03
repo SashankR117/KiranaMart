@@ -17,6 +17,7 @@ export interface StoreSummary {
   verifiable_store_number: string;
   verifiable_store_id: string;
   verification_status: string;
+  image_url?: string;
   rating: number;
 }
 

@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { createApiClient } from "../api/client";
+import { ProductArtwork } from "../components/ProductArtwork";
 import { COLORS, useResponsiveLayout } from "../theme";
 import type { StoreSummary } from "../types";
 
@@ -129,21 +130,32 @@ export function StoreVerificationScreen({
               onPress={() => handleSelectDummy(store)}
               style={[styles.storeCard, isTablet && styles.storeCardTablet]}
             >
-              <View style={styles.storeHead}>
-                <Text style={styles.storeName} numberOfLines={1}>
-                  {store.name}
-                </Text>
-                <Ionicons name="shield-checkmark" size={17} color={COLORS.primary} />
-              </View>
-              <Text style={styles.storeAddr} numberOfLines={1}>
-                {store.address}
-              </Text>
-              <View style={styles.badges}>
-                <View style={styles.idBadge}>
-                  <Text style={styles.idBadgeText}>ID: {store.verifiable_store_id}</Text>
-                </View>
-                <View style={styles.noBadge}>
-                  <Text style={styles.noBadgeText}>No: {store.verifiable_store_number}</Text>
+              <View style={styles.storeRow}>
+                <ProductArtwork
+                  imageUrl={store.image_url || "/stores/store_sharma.png"}
+                  name={store.name}
+                  category="store"
+                  size={56}
+                  borderRadius={12}
+                />
+                <View style={{ flex: 1 }}>
+                  <View style={styles.storeHead}>
+                    <Text style={styles.storeName} numberOfLines={1}>
+                      {store.name}
+                    </Text>
+                    <Ionicons name="shield-checkmark" size={17} color={COLORS.primary} />
+                  </View>
+                  <Text style={styles.storeAddr} numberOfLines={1}>
+                    {store.address}
+                  </Text>
+                  <View style={styles.badges}>
+                    <View style={styles.idBadge}>
+                      <Text style={styles.idBadgeText}>ID: {store.verifiable_store_id}</Text>
+                    </View>
+                    <View style={styles.noBadge}>
+                      <Text style={styles.noBadgeText}>No: {store.verifiable_store_number}</Text>
+                    </View>
+                  </View>
                 </View>
               </View>
             </TouchableOpacity>
@@ -259,6 +271,7 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   storeCardTablet: { width: "48.8%" },
+  storeRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   storeHead: {
     flexDirection: "row",
     alignItems: "center",

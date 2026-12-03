@@ -382,10 +382,10 @@ export function CustomerView({ token, onSwitchRole }: CustomerViewProps) {
       )}
 
       <main className="max-w-5xl mx-auto px-4 pt-4 space-y-6">
-        {/* Backend Reshuffle Banner */}
+        {/* Backend Reshuffle Banner with Grocery Basket Visual */}
         {feed && (
-          <div className="rounded-2xl bg-gradient-to-r from-[#0C831F] via-[#0F9926] to-[#064E3B] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-            <div>
+          <div className="rounded-2xl bg-gradient-to-r from-[#0C831F] via-[#0F9926] to-[#064E3B] text-white p-4 sm:p-5 flex items-center justify-between gap-3 shadow-sm">
+            <div className="min-w-0">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
                 ⚡ Aggregated Kirana Network
               </div>
@@ -394,11 +394,18 @@ export function CustomerView({ token, onSwitchRole }: CustomerViewProps) {
               </h2>
               <p className="text-xs text-emerald-100 mt-0.5">{feed.reshuffle_seed_note}</p>
             </div>
-            <div className="shrink-0 bg-white/15 backdrop-blur rounded-2xl px-3.5 py-2 text-right">
-              <div className="text-[10px] uppercase tracking-wider text-emerald-100 font-bold">
-                Active Radius
+            <div className="flex items-center gap-3 shrink-0">
+              <img
+                src="/products/promo_basket.png"
+                alt="Fresh groceries"
+                className="hidden sm:block w-16 h-16 rounded-2xl bg-white/95 p-1 object-contain shadow-sm"
+              />
+              <div className="bg-white/15 backdrop-blur rounded-2xl px-3.5 py-2 text-right">
+                <div className="text-[10px] uppercase tracking-wider text-emerald-100 font-bold">
+                  Active Radius
+                </div>
+                <div className="font-display text-lg font-extrabold">{radius} km</div>
               </div>
-              <div className="font-display text-lg font-extrabold">{radius} km</div>
             </div>
           </div>
         )}

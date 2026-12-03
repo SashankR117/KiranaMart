@@ -31,6 +31,10 @@
       "dest": "frontend/dist/products/$1"
     },
     {
+      "src": "/stores/(.*)",
+      "dest": "frontend/dist/stores/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "frontend/dist/index.html"
     }
