@@ -3,6 +3,10 @@
   "version": 2,
   "builds": [
     {
+      "src": "api/diag.py",
+      "use": "@vercel/python"
+    },
+    {
       "src": "api/index.py",
       "use": "@vercel/python"
     },
@@ -15,6 +19,10 @@
     }
   ],
   "routes": [
+    {
+      "src": "/api/diag",
+      "dest": "/api/diag.py"
+    },
     {
       "src": "/api/(.*)",
       "dest": "/api/index.py"
