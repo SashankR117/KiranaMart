@@ -33,12 +33,23 @@ KiranaMart is a hyperlocal quick-commerce platform that transforms existing neig
 
 | Path | Description | Docs |
 |------|-------------|------|
-| [`backend/`](./backend/README.md) | FastAPI + async SQLite + BM25/fuzzy search + Haversine geo + WebSockets | [backend/README.md](./backend/README.md) |
+| [`api/`](./api/index.py) & [`vercel.json`](./vercel.json) | Single-project Vercel serverless FastAPI + Vite deployment config | [Deploy Guide](#deploy-all-at-once-on-vercel) |
+| [`backend/`](./backend/README.md) | FastAPI + SQLite/Postgres + BM25/fuzzy search + WebSockets & HTTP delta sync | [backend/README.md](./backend/README.md) |
 | [`frontend/`](./frontend/README.md) | Unified Web / PWA client (React 19 + Vite + TypeScript + Tailwind CSS) | [frontend/README.md](./frontend/README.md) |
 | [`mobile/`](./mobile/README.md) | Separate Phone & Tablet native app (React Native + Expo SDK 58) | [mobile/README.md](./mobile/README.md) |
 | [`docs/`](./docs/mvp-flow-spec.md) | Cross-check report, condensed MVP flow spec, and Google Stitch mockups | [docs/mockups/](./docs/mockups/README.md) |
 | [`features/`](./features/01-store-onboarding-inventory.md) | Detailed feature specifications (`01`–`08`) | [architecture.md](./architecture.md) |
 | [`architecture.md`](./architecture.md) | System architecture, DB ER schema, and real-time socket sync flow | [implementation.md](./implementation.md) |
+
+---
+
+## Deploy All at Once on Vercel
+
+The repository includes root [`vercel.json`](./vercel.json), [`api/index.py`](./api/index.py), and [`requirements.txt`](./requirements.txt) so both the Vite React frontend and the FastAPI backend deploy together in **one Vercel project**:
+
+1. Import `SashankR117/KiranaMart` in **Vercel → Add New → Project** (leave Root Directory as `./`).
+2. *(Recommended for persistent data across cold starts)* Attach a Postgres database (Neon / Supabase / Vercel Postgres) and set `DATABASE_URL` in Vercel Environment Variables (`postgres://...` is auto-normalized to `postgresql+asyncpg://...`). Without `DATABASE_URL`, Vercel automatically runs on `/tmp/kirana_mart.db` for instant zero-config demos.
+3. Click **Deploy** — Vercel builds `frontend/dist` and routes `/api/*` + `/health` to `api/index.py`. Live catalog updates automatically switch from WebSockets (local) to `/api/events/*` delta sync on Vercel.
 
 ---
 

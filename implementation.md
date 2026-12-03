@@ -10,20 +10,25 @@
 
 ```
 Kirana-Mart/
+├── api/
+│   └── index.py                       # Vercel Python ASGI entrypoint exporting backend app
+├── vercel.json                        # Single-project Vercel build & routes (/api/* + frontend/dist)
+├── requirements.txt                   # Root Python deps for Vercel @vercel/python
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                    # FastAPI app + CORS + WebSocket endpoints
-│   │   ├── config.py                  # MVP settings (radii 3/5/10/15km, ETA rules)
-│   │   ├── database.py                # Async SQLite / SQLAlchemy setup
-│   │   ├── models.py                  # Users, Stores (HO verified IDs), Products, Inventory (private margins), Orders, Transactions
+│   │   ├── main.py                    # FastAPI app + CORS + cold-start init + WebSocket endpoints
+│   │   ├── config.py                  # Settings + Postgres/SQLite URL normalization
+│   │   ├── database.py                # Async SQLite / Postgres SQLAlchemy setup (NullPool on Vercel)
+│   │   ├── models.py                  # Users, Stores, Products, Inventory, Orders, Transactions, SyncEvents
 │   │   ├── schemas.py                 # Pydantic schemas (strictly separates seller private vs customer public payloads)
-│   │   ├── search_engine.py           # Elasticsearch-compatible BM25 + fuzzy search & radius reshuffling
-│   │   ├── ws_manager.py              # WebSocket ConnectionManager (/ws/feed + /ws/seller/{store_id})
-│   │   ├── seed.py                    # Seed verified kirana stores, categories, items, sponsored tail & past transactions
+│   │   ├── search_engine.py           # Elasticsearch-compatible BM25 + fuzzy search & cross-worker freshness sync
+│   │   ├── ws_manager.py              # Hybrid WS broadcaster + SyncEvent writer
+│   │   ├── seed.py                    # Idempotent seed data (race-safe for serverless)
 │   │   └── routers/
 │   │       ├── auth.py                # Phone OTP + Role Picker + Head-Office Store Validation
 │   │       ├── customer.py            # Categorized feed, radius ETA reshuffling, ES-style search, cart checkout
-│   │       └── seller.py              # 3-tab APIs: Tab 1 Insights/Txns, Tab 2 2-col Inventory + FAB add, Tab 3 Orders
+│   │       ├── seller.py              # 3-tab APIs: Tab 1 Insights/Txns, Tab 2 2-col Inventory + FAB add, Tab 3 Orders
+│   │       └── events.py              # HTTP delta sync endpoints (/api/events/*) for Vercel fallback
 │   ├── tests/
 │   │   └── test_api.py                # Automated pytest suite covering auth, radius reshuffling, privacy & WS sync
 │   └── requirements.txt

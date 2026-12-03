@@ -3,12 +3,13 @@
 Async REST & WebSocket backend powering both the unified Web PWA (`frontend/`) and the separate Phone/Tablet app (`mobile/`).
 
 ## Features
-- **Zero-Infra MVP Database:** Async SQLAlchemy 2.0 + SQLite (`aiosqlite`) seeded automatically on startup with concentric Bengaluru kirana stores (`1.2 km` to `12.6 km`), categorized products, sponsored items, and today/past ledger transactions.
+- **Local & Vercel Serverless Compatible:** Runs on local SQLite (`./kirana_mart.db`) by default, automatically uses `/tmp/kirana_mart.db` when `VERCEL=1` with no DB configured, or normalizes `DATABASE_URL` / `POSTGRES_URL` (`postgres://` → `postgresql+asyncpg://`) for Neon / Vercel Postgres / Supabase.
+- **Cold-Start & Multi-Worker Safe:** Idempotent `ensure_initialized()` middleware and `SyncEvent`-backed `search_engine.ensure_fresh()` ensure every serverless instance automatically seeds and stays synchronized.
 - **Elasticsearch-Style Search & Radius Reshuffling (`app/search_engine.py`):** BM25 + prefix + typo-tolerant fuzzy scoring combined with Haversine distance filtering (`3 / 5 / 10 / 15 km`) and dynamic delivery ETA recalculation.
-- **Strict Margin Privacy (`app/schemas.py`):** `cost_price` and `profit_margin_pct` are persisted for seller analytics and **never** serialized in customer endpoints (`/api/customer/feed`, `/api/products/search`) or `/ws/feed` WebSocket broadcasts.
-- **Real-Time WebSocket Channels (`app/ws_manager.py`):**
-  - `WS /ws/feed` — broadcasts inventory additions/updates to refresh customer feeds immediately.
-  - `WS /ws/seller/{store_id}` — streams new orders and stock updates to Seller Tabs 1 & 3.
+- **Strict Margin Privacy (`app/schemas.py`):** `cost_price` and `profit_margin_pct` are persisted for seller analytics and **never** serialized in customer endpoints (`/api/customer/feed`, `/api/products/search`), `/api/events/feed`, or `/ws/feed`.
+- **Hybrid Real-Time Channels (`app/ws_manager.py`, `app/routers/events.py`):**
+  - **Local:** `WS /ws/feed` & `WS /ws/seller/{store_id}`
+  - **Vercel Serverless Fallback:** `GET /api/events/feed?since_id=` & `GET /api/events/seller/{store_id}?since_id=`
 
 ## Setup & Run
 

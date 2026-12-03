@@ -1,10 +1,13 @@
 from collections import defaultdict
 from datetime import datetime, timezone
 from fastapi import WebSocket
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models import SyncEvent
 
 
 class ConnectionManager:
-    """Manages real-time WebSocket channels for customer feed sync and seller insights."""
+    """Manages WebSocket channels locally AND persists SyncEvents for serverless HTTP delta sync."""
 
     def __init__(self) -> None:
         self.feed_clients: set[WebSocket] = set()
@@ -33,9 +36,27 @@ class ConnectionManager:
         product_id: str | None = None,
         product_name: str | None = None,
         category: str | None = None,
+        db: AsyncSession | None = None,
     ) -> None:
-        """Broadcast public inventory change (never includes seller cost/margin)."""
+        """Records public SyncEvent (never includes seller cost/margin) and broadcasts to WS clients."""
+        event_id: int | None = None
+        if db is not None:
+            row = SyncEvent(
+                channel="feed",
+                event=event,
+                store_id=store_id,
+                product_id=product_id,
+                product_name=product_name,
+                category=category,
+                detail="",
+            )
+            db.add(row)
+            await db.commit()
+            await db.refresh(row)
+            event_id = row.id
+
         payload = {
+            "id": event_id,
             "type": "inventory_refresh",
             "event": event,
             "store_id": store_id,
@@ -53,8 +74,28 @@ class ConnectionManager:
         for ws in stale:
             self.disconnect_feed(ws)
 
-    async def broadcast_seller_refresh(self, store_id: str, event: str, detail: str = "") -> None:
+    async def broadcast_seller_refresh(
+        self,
+        store_id: str,
+        event: str,
+        detail: str = "",
+        db: AsyncSession | None = None,
+    ) -> None:
+        event_id: int | None = None
+        if db is not None:
+            row = SyncEvent(
+                channel=f"seller:{store_id}",
+                event=event,
+                store_id=store_id,
+                detail=detail,
+            )
+            db.add(row)
+            await db.commit()
+            await db.refresh(row)
+            event_id = row.id
+
         payload = {
+            "id": event_id,
             "type": "seller_refresh",
             "event": event,
             "store_id": store_id,

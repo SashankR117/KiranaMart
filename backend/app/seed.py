@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Order, OrderItem, Product, Store, StoreInventory, StoreTransaction, User
@@ -10,6 +11,14 @@ async def seed_initial_data(db: AsyncSession) -> None:
     existing_store = (await db.execute(select(Store).limit(1))).scalar_one_or_none()
     if existing_store:
         return
+    try:
+        await _run_seed(db)
+    except IntegrityError:
+        # Concurrent cold-start worker already seeded Postgres
+        await db.rollback()
+
+
+async def _run_seed(db: AsyncSession) -> None:
 
     now = datetime.now(timezone.utc)
 

@@ -260,19 +260,21 @@ async def add_seller_inventory_item(
     await db.refresh(inv)
     await db.refresh(product)
 
-    await search_engine.rebuild_index(db)
     await ws_manager.broadcast_feed_refresh(
         event="item_added",
         store_id=store.id,
         product_id=product.id,
         product_name=product.name,
         category=product.category,
+        db=db,
     )
     await ws_manager.broadcast_seller_refresh(
         store_id=store.id,
         event="inventory_updated",
         detail=f"Added {product.name}",
+        db=db,
     )
+    await search_engine.rebuild_index(db)
 
     return SellerInventoryItemOut(
         inventory_id=inv.id,
@@ -342,19 +344,21 @@ async def update_seller_inventory_item(
     await db.commit()
     await db.refresh(inv)
 
-    await search_engine.rebuild_index(db)
     await ws_manager.broadcast_feed_refresh(
         event="item_updated",
         store_id=store.id,
         product_id=prod.id,
         product_name=prod.name,
         category=prod.category,
+        db=db,
     )
     await ws_manager.broadcast_seller_refresh(
         store_id=store.id,
         event="inventory_updated",
         detail=f"Updated {prod.name} (qty {inv.quantity})",
+        db=db,
     )
+    await search_engine.rebuild_index(db)
 
     return SellerInventoryItemOut(
         inventory_id=inv.id,
@@ -459,5 +463,6 @@ async def update_seller_order_status(
         store_id=store.id,
         event="order_status_updated",
         detail=f"Order #{order.order_code} → {order.status}",
+        db=db,
     )
     return {"order_id": order.id, "order_code": order.order_code, "status": order.status}

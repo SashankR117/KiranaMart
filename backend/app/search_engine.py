@@ -4,10 +4,10 @@ from difflib import SequenceMatcher
 import math
 import re
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Product, Store, StoreInventory
+from app.models import Product, Store, StoreInventory, SyncEvent
 from app.schemas import CategorySummaryOut, CustomerFeedResponse, CustomerProductOut
 
 CATEGORY_ORDER = [
@@ -86,12 +86,23 @@ class KiranaSearchEngine:
         self.docs: list[IndexedDocument] = []
         self.idf: dict[str, float] = {}
         self.avg_doc_len: float = 1.0
+        self.last_event_id: int = -1
 
     @staticmethod
     def tokenize(text: str) -> list[str]:
         return re.findall(r"[a-z0-9]+", text.lower())
 
-    async def rebuild_index(self, db: AsyncSession) -> int:
+    async def ensure_fresh(self, db: AsyncSession) -> None:
+        """Rebuilds search index if empty or if another serverless worker recorded newer events."""
+        latest_id = (await db.execute(select(func.max(SyncEvent.id)))).scalar() or 0
+        if not self.docs or latest_id > self.last_event_id:
+            await self.rebuild_index(db, latest_event_id=latest_id)
+
+    async def rebuild_index(self, db: AsyncSession, latest_event_id: int | None = None) -> int:
+        if latest_event_id is None:
+            latest_id = (await db.execute(select(func.max(SyncEvent.id)))).scalar() or 0
+        else:
+            latest_id = latest_event_id
         stmt = (
             select(StoreInventory, Product, Store)
             .join(Product, StoreInventory.product_id == Product.id)
@@ -140,6 +151,7 @@ class KiranaSearchEngine:
         }
         self.avg_doc_len = sum(len(d.tokens) for d in docs) / n if docs else 1.0
         self.docs = docs
+        self.last_event_id = latest_id
         return len(docs)
 
     def _bm25_and_fuzzy_score(self, doc: IndexedDocument, query_tokens: list[str], raw_query: str) -> float:

@@ -7,7 +7,7 @@ import type {
   StoreSummary,
 } from "../types";
 
-const API_BASE = "";
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 async function request<T>(
   path: string,
@@ -149,9 +149,44 @@ export const api = {
       { method: "PATCH", body: JSON.stringify({ status }) },
       token
     ),
+
+  getFeedEvents: (sinceId: number) =>
+    request<{
+      latest_id: number;
+      events: {
+        id: number;
+        type: string;
+        event: string;
+        product_name?: string | null;
+      }[];
+    }>(`/api/events/feed?since_id=${sinceId}`),
+
+  getSellerEvents: (storeId: string, sinceId: number, token: string) =>
+    request<{
+      latest_id: number;
+      events: {
+        id: number;
+        type: string;
+        event: string;
+        detail?: string;
+      }[];
+    }>(`/api/events/seller/${storeId}?since_id=${sinceId}`, {}, token),
 };
 
 export function createWsUrl(path: string): string {
+  if (API_BASE) {
+    return `${API_BASE.replace(/^http:/i, "ws:").replace(/^https:/i, "wss:")}${path}`;
+  }
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
   return `${proto}//${window.location.host}${path}`;
+}
+
+export function isLocalRuntimeHost(): boolean {
+  const target = API_BASE || window.location.hostname;
+  return (
+    target.includes("localhost") ||
+    target.includes("127.0.0.1") ||
+    target.includes("192.168.") ||
+    target.includes("10.0.")
+  );
 }

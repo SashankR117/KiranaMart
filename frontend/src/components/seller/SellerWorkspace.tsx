@@ -17,7 +17,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { api, createWsUrl } from "../../api/client";
+import { api, createWsUrl, isLocalRuntimeHost } from "../../api/client";
 import type {
   SellerInsights,
   SellerInventoryItem,
@@ -102,29 +102,78 @@ export function SellerWorkspace({
   const loadAllRef = useRef(loadAll);
   loadAllRef.current = loadAll;
 
-  // WebSocket live sync for Seller Tab 1 & Tab 3
+  // Hybrid live sync for Seller Tab 1 & Tab 3 (WS locally, HTTP delta events on Vercel)
   useEffect(() => {
     let ws: WebSocket | null = null;
     let alive = true;
     let retry: ReturnType<typeof setTimeout> | null = null;
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
+    let sinceId = 0;
 
-    const connect = () => {
+    const handleSellerEvent = (detail?: string) => {
+      loadAllRef.current();
+      if (detail) {
+        setSyncMessage(detail);
+        setTimeout(() => setSyncMessage(null), 4000);
+      }
+    };
+
+    const startHttpSync = async () => {
+      if (pollTimer || !alive) return;
+      try {
+        const init = await api.getSellerEvents(store.id, 0, token);
+        sinceId = init.latest_id;
+        if (alive) setWsLive(true);
+      } catch {
+        // retry on interval
+      }
+      pollTimer = setInterval(async () => {
+        if (!alive) return;
+        try {
+          const res = await api.getSellerEvents(store.id, sinceId, token);
+          sinceId = res.latest_id;
+          if (alive) setWsLive(true);
+          if (res.events.length > 0) {
+            const latest = res.events[res.events.length - 1];
+            handleSellerEvent(latest.detail);
+          }
+        } catch {
+          if (alive) setWsLive(false);
+        }
+      }, 3000);
+    };
+
+    if (!isLocalRuntimeHost()) {
+      startHttpSync();
+      return () => {
+        alive = false;
+        if (pollTimer) clearInterval(pollTimer);
+      };
+    }
+
+    let wsFailCount = 0;
+    const connectWs = () => {
       if (!alive) return;
       ws = new WebSocket(createWsUrl(`/ws/seller/${store.id}`));
-      ws.onopen = () => setWsLive(true);
+      ws.onopen = () => {
+        wsFailCount = 0;
+        setWsLive(true);
+      };
       ws.onclose = () => {
-        setWsLive(false);
-        if (alive) retry = setTimeout(connect, 2500);
+        wsFailCount += 1;
+        if (!alive) return;
+        if (wsFailCount >= 2) {
+          startHttpSync();
+        } else {
+          setWsLive(false);
+          retry = setTimeout(connectWs, 2000);
+        }
       };
       ws.onmessage = (ev) => {
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === "seller_refresh") {
-            loadAllRef.current();
-            if (msg.detail) {
-              setSyncMessage(msg.detail);
-              setTimeout(() => setSyncMessage(null), 4000);
-            }
+            handleSellerEvent(msg.detail);
           }
         } catch {
           // ignore
@@ -132,13 +181,14 @@ export function SellerWorkspace({
       };
     };
 
-    connect();
+    connectWs();
     return () => {
       alive = false;
       if (retry) clearTimeout(retry);
+      if (pollTimer) clearInterval(pollTimer);
       ws?.close();
     };
-  }, [store.id]);
+  }, [store.id, token]);
 
   // Bidirectional internal profit margin math in Add Modal
   const handlePriceOrCostChange = (nextSell: string, nextCost: string) => {

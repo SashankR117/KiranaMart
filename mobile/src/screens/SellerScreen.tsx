@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
-import { createApiClient, createWsUrl } from "../api/client";
+import { createApiClient, createWsUrl, isLocalSocketTarget } from "../api/client";
 import { ProductArtwork } from "../components/ProductArtwork";
 import { COLORS, useResponsiveLayout } from "../theme";
 import type {
@@ -94,25 +94,73 @@ export function SellerScreen({
   useEffect(() => {
     let ws: WebSocket | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
     let alive = true;
+    let sinceId = 0;
 
+    const handleSeller = (detail?: string) => {
+      loadRef.current();
+      if (detail) {
+        setSyncMsg(detail);
+        setTimeout(() => setSyncMsg(null), 4000);
+      }
+    };
+
+    const startHttpSync = async () => {
+      if (pollTimer || !alive) return;
+      try {
+        const init = await client.getSellerEvents(store.id, 0, token);
+        sinceId = init.latest_id;
+        if (alive) setWsLive(true);
+      } catch {
+        // retry
+      }
+      pollTimer = setInterval(async () => {
+        if (!alive) return;
+        try {
+          const res = await client.getSellerEvents(store.id, sinceId, token);
+          sinceId = res.latest_id;
+          if (alive) setWsLive(true);
+          if (res.events.length > 0) {
+            handleSeller(res.events[res.events.length - 1].detail);
+          }
+        } catch {
+          if (alive) setWsLive(false);
+        }
+      }, 3000);
+    };
+
+    if (!isLocalSocketTarget(apiBaseUrl)) {
+      startHttpSync();
+      return () => {
+        alive = false;
+        if (pollTimer) clearInterval(pollTimer);
+      };
+    }
+
+    let wsFails = 0;
     const connect = () => {
       if (!alive) return;
       ws = new WebSocket(createWsUrl(apiBaseUrl, `/ws/seller/${store.id}`));
-      ws.onopen = () => setWsLive(true);
+      ws.onopen = () => {
+        wsFails = 0;
+        setWsLive(true);
+      };
       ws.onclose = () => {
-        setWsLive(false);
-        if (alive) timer = setTimeout(connect, 2500);
+        wsFails += 1;
+        if (!alive) return;
+        if (wsFails >= 2) {
+          startHttpSync();
+        } else {
+          setWsLive(false);
+          timer = setTimeout(connect, 2000);
+        }
       };
       ws.onmessage = (ev) => {
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === "seller_refresh") {
-            loadRef.current();
-            if (msg.detail) {
-              setSyncMsg(msg.detail);
-              setTimeout(() => setSyncMsg(null), 4000);
-            }
+            handleSeller(msg.detail);
           }
         } catch {
           // ignore
@@ -124,9 +172,10 @@ export function SellerScreen({
     return () => {
       alive = false;
       if (timer) clearTimeout(timer);
+      if (pollTimer) clearInterval(pollTimer);
       ws?.close();
     };
-  }, [apiBaseUrl, store.id]);
+  }, [apiBaseUrl, client, store.id, token]);
 
   const handlePriceOrCost = (nextSell: string, nextCost: string) => {
     setSellPrice(nextSell);

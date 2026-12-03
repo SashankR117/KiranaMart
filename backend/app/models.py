@@ -136,3 +136,20 @@ class StoreTransaction(Base):
     realized_profit: Mapped[float] = mapped_column(Float)  # PRIVATE seller profit
     settlement_status: Mapped[str] = mapped_column(String(30), default="transferred")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SyncEvent(Base):
+    """Persisted realtime event log enabling WS locally and delta polling/SSE on serverless."""
+
+    __tablename__ = "sync_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    channel: Mapped[str] = mapped_column(String(64), index=True)  # "feed" or "seller:{store_id}"
+    event: Mapped[str] = mapped_column(String(40))
+    store_id: Mapped[str] = mapped_column(String(120), default="")
+    product_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    product_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    category: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    detail: Mapped[str] = mapped_column(String(500), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+

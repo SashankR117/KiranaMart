@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
-import { createApiClient, createWsUrl } from "../api/client";
+import { createApiClient, createWsUrl, isLocalSocketTarget } from "../api/client";
 import { ProductArtwork } from "../components/ProductArtwork";
 import { COLORS, useResponsiveLayout } from "../theme";
 import type { CustomerFeedResponse, CustomerProduct } from "../types";
@@ -85,27 +85,75 @@ export function CustomerScreen({
   useEffect(() => {
     let ws: WebSocket | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
     let alive = true;
+    let sinceId = 0;
 
+    const handleRefresh = (productName?: string | null) => {
+      fetchRef.current();
+      setLiveToast(
+        productName
+          ? `Live feed updated: "${productName}" synced`
+          : "Catalog refreshed live"
+      );
+      setTimeout(() => setLiveToast(null), 4000);
+    };
+
+    const startHttpSync = async () => {
+      if (pollTimer || !alive) return;
+      try {
+        const init = await client.getFeedEvents(0);
+        sinceId = init.latest_id;
+        if (alive) setWsConnected(true);
+      } catch {
+        // retry on interval
+      }
+      pollTimer = setInterval(async () => {
+        if (!alive) return;
+        try {
+          const res = await client.getFeedEvents(sinceId);
+          sinceId = res.latest_id;
+          if (alive) setWsConnected(true);
+          if (res.events.length > 0) {
+            handleRefresh(res.events[res.events.length - 1].product_name);
+          }
+        } catch {
+          if (alive) setWsConnected(false);
+        }
+      }, 3000);
+    };
+
+    if (!isLocalSocketTarget(apiBaseUrl)) {
+      startHttpSync();
+      return () => {
+        alive = false;
+        if (pollTimer) clearInterval(pollTimer);
+      };
+    }
+
+    let wsFails = 0;
     const connect = () => {
       if (!alive) return;
       ws = new WebSocket(createWsUrl(apiBaseUrl, "/ws/feed"));
-      ws.onopen = () => setWsConnected(true);
+      ws.onopen = () => {
+        wsFails = 0;
+        setWsConnected(true);
+      };
       ws.onclose = () => {
-        setWsConnected(false);
-        if (alive) timer = setTimeout(connect, 2500);
+        wsFails += 1;
+        if (!alive) return;
+        if (wsFails >= 2) {
+          startHttpSync();
+        } else {
+          setWsConnected(false);
+          timer = setTimeout(connect, 2000);
+        }
       };
       ws.onmessage = (ev) => {
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === "inventory_refresh") {
-            fetchRef.current();
-            setLiveToast(
-              msg.product_name
-                ? `Live feed updated: "${msg.product_name}" synced`
-                : "Catalog refreshed live"
-            );
-            setTimeout(() => setLiveToast(null), 4000);
+            handleRefresh(msg.product_name);
           }
         } catch {
           // ignore
@@ -117,9 +165,10 @@ export function CustomerScreen({
     return () => {
       alive = false;
       if (timer) clearTimeout(timer);
+      if (pollTimer) clearInterval(pollTimer);
       ws?.close();
     };
-  }, [apiBaseUrl]);
+  }, [apiBaseUrl, client]);
 
   const addToCart = (product: CustomerProduct) => {
     setCart((prev) => {

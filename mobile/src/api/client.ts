@@ -17,7 +17,10 @@ export function getDefaultApiBaseUrl(): string {
   }
   if (Platform.OS === "web" && typeof window !== "undefined") {
     const host = window.location.hostname || "127.0.0.1";
-    return `http://${host}:8000`;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return `http://${host}:8000`;
+    }
+    return window.location.origin;
   }
   return "http://127.0.0.1:8000";
 }
@@ -159,7 +162,28 @@ export function createApiClient(baseUrl: string) {
         { method: "PATCH", body: JSON.stringify({ status }) },
         token
       ),
+
+    getFeedEvents: (sinceId: number) =>
+      request<{
+        latest_id: number;
+        events: { id: number; type: string; event: string; product_name?: string | null }[];
+      }>(baseUrl, `/api/events/feed?since_id=${sinceId}`),
+
+    getSellerEvents: (storeId: string, sinceId: number, token: string) =>
+      request<{
+        latest_id: number;
+        events: { id: number; type: string; event: string; detail?: string }[];
+      }>(baseUrl, `/api/events/seller/${storeId}?since_id=${sinceId}`, {}, token),
   };
+}
+
+export function isLocalSocketTarget(baseUrl: string): boolean {
+  return (
+    baseUrl.includes("127.0.0.1") ||
+    baseUrl.includes("localhost") ||
+    baseUrl.includes("10.0.2.2") ||
+    baseUrl.includes("192.168.")
+  );
 }
 
 export function createWsUrl(baseUrl: string, path: string): string {

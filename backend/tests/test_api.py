@@ -1,5 +1,7 @@
 import json
 import os
+import pathlib
+import sys
 import tempfile
 import pytest
 from fastapi.testclient import TestClient
@@ -9,7 +11,9 @@ _tmp_db = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
 _tmp_db.close()
 os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_tmp_db.name}"
 
+from app.config import normalize_database_url  # noqa: E402
 from app.main import app  # noqa: E402
+from app.search_engine import search_engine  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -148,3 +152,61 @@ def test_seller_3_tabs_and_realtime_websocket_feed_refresh(client: TestClient):
     )
     assert pack.status_code == 200
     assert pack.json()["status"] == "packed"
+
+
+def test_vercel_entrypoint_database_url_normalization_and_http_delta_events(client: TestClient):
+    # 1. Verify root api/index.py exports the FastAPI app cleanly for Vercel
+    repo_root = pathlib.Path(__file__).resolve().parents[2]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from api.index import app as vercel_app  # noqa: E402
+
+    assert vercel_app is app
+
+    # 2. Verify Postgres & Vercel /tmp SQLite URL normalization
+    pg = normalize_database_url("postgres://user:pass@ep-cool.neon.tech/neondb?sslmode=require")
+    assert pg.startswith("postgresql+asyncpg://")
+    assert "ssl=require" in pg
+    assert "sslmode=" not in pg
+
+    os.environ["VERCEL"] = "1"
+    try:
+        assert normalize_database_url(None) == "sqlite+aiosqlite:////tmp/kirana_mart.db"
+    finally:
+        os.environ.pop("VERCEL", None)
+
+    # 3. Verify HTTP delta event fallback + cross-worker index staleness detection
+    auth_data = _login(client)
+    headers = {"Authorization": f"Bearer {auth_data['access_token']}"}
+    sharma_id = auth_data["dummy_verified_stores"][0]["id"]
+
+    init_feed = client.get("/api/events/feed?since_id=0").json()
+    since_id = init_feed["latest_id"]
+
+    # Simulate another serverless worker adding inventory
+    added = client.post(
+        f"/api/seller/inventory?store_id={sharma_id}",
+        json={
+            "name": "Vercel Edge Filter Coffee 200g",
+            "category": "Breakfast & Instant",
+            "unit": "200 g",
+            "price": 180,
+            "cost_price": 126,
+            "profit_margin_pct": 30.0,
+            "quantity": 10,
+        },
+        headers=headers,
+    )
+    assert added.status_code == 200
+
+    delta = client.get(f"/api/events/feed?since_id={since_id}").json()
+    assert delta["latest_id"] > since_id
+    assert any(ev["product_name"] == "Vercel Edge Filter Coffee 200g" for ev in delta["events"])
+    assert "profit_margin_pct" not in json.dumps(delta)
+    assert "cost_price" not in json.dumps(delta)
+
+    # Force stale search_engine state (as if hitting a different serverless worker) and confirm auto-refresh
+    search_engine.last_event_id = 0
+    feed = client.get("/api/customer/feed?radius=10&q=Filter+Coffee").json()
+    assert any(item["name"] == "Vercel Edge Filter Coffee 200g" for item in feed["items"])
+

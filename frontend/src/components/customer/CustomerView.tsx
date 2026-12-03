@@ -14,7 +14,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { api, createWsUrl } from "../../api/client";
+import { api, createWsUrl, isLocalRuntimeHost } from "../../api/client";
 import type { CustomerFeedResponse, CustomerProduct } from "../../types";
 
 interface CustomerViewProps {
@@ -73,32 +73,79 @@ export function CustomerView({ token, onSwitchRole }: CustomerViewProps) {
   const fetchFeedRef = useRef(fetchFeed);
   fetchFeedRef.current = fetchFeed;
 
-  // WebSocket live feed subscription
+  // Hybrid realtime sync: WebSocket on local/ASGI servers, seamless HTTP delta sync on Vercel serverless
   useEffect(() => {
     let ws: WebSocket | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
     let alive = true;
+    let sinceId = 0;
 
-    const connect = () => {
+    const handleRefreshEvent = (productName?: string | null) => {
+      fetchFeedRef.current();
+      const label = productName
+        ? `Live feed updated: "${productName}" synced from nearby store`
+        : "Live feed refreshed with latest store stock";
+      setLiveToast(label);
+      setTimeout(() => setLiveToast(null), 4000);
+    };
+
+    const startHttpSync = async () => {
+      if (pollTimer || !alive) return;
+      try {
+        const init = await api.getFeedEvents(0);
+        sinceId = init.latest_id;
+        if (alive) setWsConnected(true);
+      } catch {
+        // retry on interval
+      }
+      pollTimer = setInterval(async () => {
+        if (!alive) return;
+        try {
+          const res = await api.getFeedEvents(sinceId);
+          sinceId = res.latest_id;
+          if (alive) setWsConnected(true);
+          if (res.events.length > 0) {
+            const latest = res.events[res.events.length - 1];
+            handleRefreshEvent(latest.product_name);
+          }
+        } catch {
+          if (alive) setWsConnected(false);
+        }
+      }, 3000);
+    };
+
+    if (!isLocalRuntimeHost()) {
+      startHttpSync();
+      return () => {
+        alive = false;
+        if (pollTimer) clearInterval(pollTimer);
+      };
+    }
+
+    let wsFailCount = 0;
+    const connectWs = () => {
       if (!alive) return;
       ws = new WebSocket(createWsUrl("/ws/feed"));
-      ws.onopen = () => setWsConnected(true);
+      ws.onopen = () => {
+        wsFailCount = 0;
+        setWsConnected(true);
+      };
       ws.onclose = () => {
-        setWsConnected(false);
-        if (alive) {
-          reconnectTimer = setTimeout(connect, 2500);
+        wsFailCount += 1;
+        if (!alive) return;
+        if (wsFailCount >= 2) {
+          startHttpSync();
+        } else {
+          setWsConnected(false);
+          reconnectTimer = setTimeout(connectWs, 2000);
         }
       };
       ws.onmessage = (ev) => {
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === "inventory_refresh") {
-            fetchFeedRef.current();
-            const label = msg.product_name
-              ? `Live feed updated: "${msg.product_name}" synced from nearby store`
-              : "Live feed refreshed with latest store stock";
-            setLiveToast(label);
-            setTimeout(() => setLiveToast(null), 4000);
+            handleRefreshEvent(msg.product_name);
           }
         } catch {
           // ignore malformed messages
@@ -106,10 +153,11 @@ export function CustomerView({ token, onSwitchRole }: CustomerViewProps) {
       };
     };
 
-    connect();
+    connectWs();
     return () => {
       alive = false;
       if (reconnectTimer) clearTimeout(reconnectTimer);
+      if (pollTimer) clearInterval(pollTimer);
       ws?.close();
     };
   }, []);

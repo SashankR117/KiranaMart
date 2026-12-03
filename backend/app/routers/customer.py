@@ -24,8 +24,7 @@ async def get_customer_feed(
     q: str = Query(default=""),
     db: AsyncSession = Depends(get_db),
 ) -> CustomerFeedResponse:
-    if not search_engine.docs:
-        await search_engine.rebuild_index(db)
+    await search_engine.ensure_fresh(db)
     return search_engine.query_feed(lat=lat, lng=lng, radius_km=radius, q=q, category=category)
 
 
@@ -38,8 +37,7 @@ async def search_products_alias(
     q: str = Query(default=""),
     db: AsyncSession = Depends(get_db),
 ) -> CustomerFeedResponse:
-    if not search_engine.docs:
-        await search_engine.rebuild_index(db)
+    await search_engine.ensure_fresh(db)
     return search_engine.query_feed(lat=lat, lng=lng, radius_km=radius, q=q, category=category)
 
 
@@ -168,18 +166,19 @@ async def place_order(
         )
 
     await db.commit()
-    await search_engine.rebuild_index(db)
-
     await ws_manager.broadcast_feed_refresh(
         event="order_placed",
         store_id=",".join(store_buckets.keys()),
+        db=db,
     )
     for store_id in store_buckets:
         await ws_manager.broadcast_seller_refresh(
             store_id=store_id,
             event="new_order",
             detail=f"New order #{order_code} received",
+            db=db,
         )
+    await search_engine.rebuild_index(db)
 
     return OrderCreatedResponse(
         order_id=order.id,
