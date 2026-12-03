@@ -4,14 +4,20 @@ import traceback
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
-BACKEND_DIR = ROOT_DIR / "backend"
-for p in (str(BACKEND_DIR), str(ROOT_DIR)):
+API_DIR = pathlib.Path(__file__).resolve().parent
+ROOT_DIR = API_DIR.parent
+for p in (str(ROOT_DIR), str(API_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
 try:
-    from app.main import app  # noqa: E402, F401
+    if __package__:
+        from ._app.main import app  # noqa: E402, F401
+    else:
+        try:
+            from api._app.main import app  # noqa: E402, F401
+        except ImportError:
+            from _app.main import app  # noqa: E402, F401
 except Exception as exc:
     _tb = "".join(traceback.format_exception(exc))
     print("VERCEL STARTUP ERROR:", _tb)
