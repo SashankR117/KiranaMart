@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 import os
 import traceback
 import weakref
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -47,9 +47,25 @@ async def ensure_initialized() -> None:
             print("KIRANA-MART INIT ERROR:", _init_traceback)
 
 
+async def require_initialized() -> None:
+    """Route-level initialization dependency (avoids BaseHTTPMiddleware stream/taskgroup traps)."""
+    await ensure_initialized()
+    if not _initialized:
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "message": "Backend database initialization failed",
+                "error": _init_error,
+                "db_backend": settings.database_url.split("://", 1)[0],
+            },
+        )
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    await ensure_initialized()
+    # On Vercel serverless, initialize inside the active request event loop instead of lifespan.
+    if not os.getenv("VERCEL"):
+        await ensure_initialized()
     yield
 
 
@@ -62,44 +78,41 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-@app.middleware("http")
-async def cold_start_init_middleware(request: Request, call_next):
-    try:
-        await ensure_initialized()
-        if not _initialized and request.url.path not in {"/health", "/api/health"}:
-            return JSONResponse(
-                status_code=500,
-                content={
-                    "detail": "Backend database initialization failed",
-                    "error": _init_error,
-                    "db_backend": settings.database_url.split("://", 1)[0],
-                },
-            )
-        return await call_next(request)
-    except Exception as exc:
-        tb = "".join(traceback.format_exception(exc))
-        print("KIRANA-MART REQUEST ERROR:", tb)
-        return JSONResponse(
-            status_code=500,
-            content={"detail": f"Unhandled runtime error: {type(exc).__name__}: {exc}", "traceback": tb},
-        )
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    tb = "".join(traceback.format_exception(exc))
+    print("KIRANA-MART REQUEST ERROR:", tb)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail": f"Unhandled runtime error on {request.url.path}: {type(exc).__name__}: {exc}",
+            "traceback": tb,
+        },
+    )
 
 
-app.include_router(auth.router)
-app.include_router(customer.router)
-app.include_router(seller.router)
-app.include_router(events.router)
+_init_deps = [Depends(require_initialized)]
+app.include_router(auth.router, dependencies=_init_deps)
+app.include_router(customer.router, dependencies=_init_deps)
+app.include_router(seller.router, dependencies=_init_deps)
+app.include_router(events.router, dependencies=_init_deps)
+
+
+@app.get("/api/ping")
+async def ping() -> dict:
+    return {"status": "pong", "runtime": "vercel" if os.getenv("VERCEL") else "local"}
 
 
 @app.get("/health")
 @app.get("/api/health")
 async def health():
+    await ensure_initialized()
     if not _initialized:
         return JSONResponse(
             status_code=500,
