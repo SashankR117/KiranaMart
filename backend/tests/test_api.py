@@ -11,7 +11,7 @@ _tmp_db = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
 _tmp_db.close()
 os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_tmp_db.name}"
 
-from app.config import normalize_database_url  # noqa: E402
+from app.config import Settings, normalize_database_url  # noqa: E402
 from app.main import app  # noqa: E402
 from app.search_engine import search_engine  # noqa: E402
 
@@ -173,10 +173,24 @@ def test_vercel_entrypoint_database_url_normalization_and_http_delta_events(clie
     assert "channel_binding=" not in pg
 
     os.environ["VERCEL"] = "1"
+    prev_db_url = os.environ.get("DATABASE_URL")
     try:
         assert normalize_database_url(None) == "sqlite+aiosqlite:////tmp/kirana_mart.db"
+        assert normalize_database_url("") == "sqlite+aiosqlite:////tmp/kirana_mart.db"
+        os.environ.pop("DATABASE_URL", None)
+        assert Settings().database_url == "sqlite+aiosqlite:////tmp/kirana_mart.db"
+        os.environ["DATABASE_URL"] = ""
+        assert Settings().database_url == "sqlite+aiosqlite:////tmp/kirana_mart.db"
+        os.environ["DATABASE_URL"] = "postgres://u:p@host/db?sslmode=require&channel_binding=require"
+        s_pg = Settings()
+        assert s_pg.database_url.startswith("postgresql+asyncpg://")
+        assert "channel_binding=" not in s_pg.database_url
     finally:
         os.environ.pop("VERCEL", None)
+        if prev_db_url is None:
+            os.environ.pop("DATABASE_URL", None)
+        else:
+            os.environ["DATABASE_URL"] = prev_db_url
 
     # 3. Verify HTTP delta event fallback + cross-worker index staleness detection
     auth_data = _login(client)
