@@ -16,11 +16,13 @@ def normalize_database_url(raw_url: str | None) -> str:
     elif url.startswith("postgresql://") and "+asyncpg" not in url:
         url = "postgresql+asyncpg://" + url[len("postgresql://") :]
 
-    # asyncpg expects `ssl=require` rather than libpq `sslmode=require`
-    if url.startswith("postgresql+asyncpg://") and "sslmode=" in url:
+    # asyncpg rejects libpq/Prisma query params like `sslmode`, `channel_binding`, `pgbouncer`
+    if url.startswith("postgresql+asyncpg://") and "?" in url:
         parsed = urlparse(url)
         qs = parse_qs(parsed.query)
         sslmode = qs.pop("sslmode", [None])[0]
+        for unsupported in ("channel_binding", "pgbouncer", "supa", "connection_limit", "pool_timeout", "schema"):
+            qs.pop(unsupported, None)
         if sslmode and "ssl" not in qs:
             qs["ssl"] = ["require" if sslmode in {"require", "verify-ca", "verify-full"} else sslmode]
         new_query = urlencode(qs, doseq=True)

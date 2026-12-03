@@ -1,10 +1,13 @@
 import asyncio
 from contextlib import asynccontextmanager
 import os
+import traceback
 import weakref
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from .config import settings
 from .database import AsyncSessionLocal, init_db
 from .routers import auth, customer, events, seller
 from .search_engine import search_engine
@@ -13,11 +16,13 @@ from .ws_manager import ws_manager
 
 _init_locks: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock] = weakref.WeakKeyDictionary()
 _initialized = False
+_init_error: str | None = None
+_init_traceback: str | None = None
 
 
 async def ensure_initialized() -> None:
     """Idempotent, loop-safe bootstrap for both local ASGI and Vercel serverless cold starts."""
-    global _initialized
+    global _initialized, _init_error, _init_traceback
     if _initialized:
         return
     loop = asyncio.get_running_loop()
@@ -28,11 +33,18 @@ async def ensure_initialized() -> None:
     async with lock:
         if _initialized:
             return
-        await init_db()
-        async with AsyncSessionLocal() as db:
-            await seed_initial_data(db)
-            await search_engine.rebuild_index(db)
-        _initialized = True
+        try:
+            await init_db()
+            async with AsyncSessionLocal() as db:
+                await seed_initial_data(db)
+                await search_engine.rebuild_index(db)
+            _initialized = True
+            _init_error = None
+            _init_traceback = None
+        except Exception as exc:
+            _init_error = f"{type(exc).__name__}: {exc}"
+            _init_traceback = "".join(traceback.format_exception(exc))
+            print("KIRANA-MART INIT ERROR:", _init_traceback)
 
 
 @asynccontextmanager
@@ -58,8 +70,25 @@ app.add_middleware(
 
 @app.middleware("http")
 async def cold_start_init_middleware(request: Request, call_next):
-    await ensure_initialized()
-    return await call_next(request)
+    try:
+        await ensure_initialized()
+        if not _initialized and request.url.path not in {"/health", "/api/health"}:
+            return JSONResponse(
+                status_code=500,
+                content={
+                    "detail": "Backend database initialization failed",
+                    "error": _init_error,
+                    "db_backend": settings.database_url.split("://", 1)[0],
+                },
+            )
+        return await call_next(request)
+    except Exception as exc:
+        tb = "".join(traceback.format_exception(exc))
+        print("KIRANA-MART REQUEST ERROR:", tb)
+        return JSONResponse(
+            status_code=500,
+            content={"detail": f"Unhandled runtime error: {type(exc).__name__}: {exc}", "traceback": tb},
+        )
 
 
 app.include_router(auth.router)
@@ -70,10 +99,22 @@ app.include_router(events.router)
 
 @app.get("/health")
 @app.get("/api/health")
-async def health() -> dict:
+async def health():
+    if not _initialized:
+        return JSONResponse(
+            status_code=500,
+            content={
+                "status": "error",
+                "runtime": "vercel" if os.getenv("VERCEL") else "local",
+                "db_backend": settings.database_url.split("://", 1)[0],
+                "error": _init_error,
+                "traceback": _init_traceback,
+            },
+        )
     return {
         "status": "ok",
         "runtime": "vercel" if os.getenv("VERCEL") else "local",
+        "db_backend": settings.database_url.split("://", 1)[0],
         "indexed_documents": len(search_engine.docs),
     }
 

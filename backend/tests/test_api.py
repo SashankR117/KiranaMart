@@ -163,11 +163,14 @@ def test_vercel_entrypoint_database_url_normalization_and_http_delta_events(clie
 
     assert vercel_app is app
 
-    # 2. Verify Postgres & Vercel /tmp SQLite URL normalization
-    pg = normalize_database_url("postgres://user:pass@ep-cool.neon.tech/neondb?sslmode=require")
+    # 2. Verify Postgres & Vercel /tmp SQLite URL normalization (incl. Neon channel_binding)
+    pg = normalize_database_url(
+        "postgres://user:pass@ep-cool.neon.tech/neondb?sslmode=require&channel_binding=require"
+    )
     assert pg.startswith("postgresql+asyncpg://")
     assert "ssl=require" in pg
     assert "sslmode=" not in pg
+    assert "channel_binding=" not in pg
 
     os.environ["VERCEL"] = "1"
     try:
