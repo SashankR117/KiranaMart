@@ -18,6 +18,7 @@ def _run_diag() -> dict:
         "has_database_url": bool(os.getenv("DATABASE_URL")),
         "has_postgres_url": bool(os.getenv("POSTGRES_URL")),
         "imports": {},
+        "direct_app_import": None,
         "asgi_test": None,
     }
     for mod in ("fastapi", "starlette", "anyio", "pydantic", "pydantic_settings", "sqlalchemy", "greenlet", "aiosqlite", "asyncpg"):
@@ -26,6 +27,15 @@ def _run_diag() -> dict:
             info["imports"][mod] = getattr(m, "__version__", "ok")
         except Exception as exc:
             info["imports"][mod] = f"ERR: {type(exc).__name__}: {exc}"
+
+    try:
+        m = importlib.import_module("api._app.main")
+        info["direct_app_import"] = f"ok ({len(getattr(m.app, 'routes', []))} routes)"
+    except Exception as exc:
+        info["direct_app_import"] = {
+            "error": f"{type(exc).__name__}: {exc}",
+            "traceback": "".join(traceback.format_exception(exc)),
+        }
 
     try:
         idx = importlib.import_module("api.index")

@@ -22,15 +22,16 @@ def _load_app() -> FastAPI:
                 from _app.main import app as real_app
         return real_app
     except Exception as exc:
-        _tb = "".join(traceback.format_exception(exc))
-        print("VERCEL STARTUP ERROR:", _tb)
+        err_msg = f"{type(exc).__name__}: {exc}"
+        tb_str = "".join(traceback.format_exception(exc))
+        print("VERCEL STARTUP ERROR:", tb_str)
         fallback = FastAPI(title="Kirana-Mart Startup Diagnostic")
 
         @fallback.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
         async def startup_error(full_path: str):
             return JSONResponse(
                 status_code=500,
-                content={"detail": f"Startup error on /{full_path}", "error": str(exc), "traceback": _tb},
+                content={"detail": f"Startup error on /{full_path}", "error": err_msg, "traceback": tb_str},
             )
 
         return fallback
