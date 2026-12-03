@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 def normalize_database_url(raw_url: str | None) -> str:
     """Normalizes Postgres URLs for SQLAlchemy asyncpg or picks safe SQLite path."""
     if not raw_url:
-        if os.getenv("VERCEL"):
+        if os.getenv("VERCEL") or not os.access(".", os.W_OK):
             return "sqlite+aiosqlite:////tmp/kirana_mart.db"
         return "sqlite+aiosqlite:///./kirana_mart.db"
 
