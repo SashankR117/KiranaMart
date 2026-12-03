@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import asynccontextmanager
 import os
+import weakref
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -10,16 +11,21 @@ from app.search_engine import search_engine
 from app.seed import seed_initial_data
 from app.ws_manager import ws_manager
 
-_init_lock = asyncio.Lock()
+_init_locks: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock] = weakref.WeakKeyDictionary()
 _initialized = False
 
 
 async def ensure_initialized() -> None:
-    """Idempotent bootstrap safe for both local ASGI lifespan and Vercel serverless cold starts."""
+    """Idempotent, loop-safe bootstrap for both local ASGI and Vercel serverless cold starts."""
     global _initialized
     if _initialized:
         return
-    async with _init_lock:
+    loop = asyncio.get_running_loop()
+    lock = _init_locks.get(loop)
+    if lock is None:
+        lock = asyncio.Lock()
+        _init_locks[loop] = lock
+    async with lock:
         if _initialized:
             return
         await init_db()

@@ -63,8 +63,15 @@ async def get_current_user(
 
     token = authorization.removeprefix("Bearer ").strip()
     claims = decode_access_token(token)
-    result = await db.execute(select(User).where(User.id == claims["sub"]))
-    user = result.scalar_one_or_none()
+    user = (await db.execute(select(User).where(User.id == claims["sub"]))).scalar_one_or_none()
+    if not user and claims.get("phone"):
+        user = (await db.execute(select(User).where(User.phone == claims["phone"]))).scalar_one_or_none()
+    if not user and claims.get("phone"):
+        # Re-hydrate user if a valid signed JWT hits a fresh ephemeral serverless instance
+        user = User(id=claims["sub"], phone=claims["phone"], name="Kirana User", phone_verified=True)
+        db.add(user)
+        await db.commit()
+        await db.refresh(user)
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
     return user

@@ -1,9 +1,15 @@
 from datetime import datetime, timedelta, timezone
+import uuid
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Order, OrderItem, Product, Store, StoreInventory, StoreTransaction, User
+
+
+def _det_uuid(key: str) -> str:
+    """Deterministic UUID so seeded users/stores/products match across ephemeral serverless workers."""
+    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"kiranamart:{key}"))
 
 
 async def seed_initial_data(db: AsyncSession) -> None:
@@ -24,6 +30,7 @@ async def _run_seed(db: AsyncSession) -> None:
 
     # Default demo user
     demo_user = User(
+        id=_det_uuid("user:+919876543210"),
         phone="+919876543210",
         name="Aarav Sharma",
         phone_verified=True,
@@ -98,6 +105,7 @@ async def _run_seed(db: AsyncSession) -> None:
     stores: dict[str, Store] = {}
     for spec in stores_spec:
         store = Store(
+            id=_det_uuid(f"store:{spec['key']}"),
             owner_phone="+919876543210",
             name=spec["name"],
             address=spec["address"],
@@ -191,6 +199,7 @@ async def _run_seed(db: AsyncSession) -> None:
     product_objs: dict[str, Product] = {}
     for name, category, brand, unit, image_url, mrp, is_sponsored, sponsor_badge, store_offers in products_spec:
         prod = Product(
+            id=_det_uuid(f"product:{name}"),
             name=name,
             category=category,
             brand=brand,
